@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba — constelaciones del universo PP</title>
+<!--
+  PRUEBA DE RUMBO #4 (19 dic 2026) — Sebas APROBÓ este diseño completo para la
+  encuesta (reemplaza el cubo, que "quedó muy feo" y el cubo se descarta):
+
+  Recorrido de 6 etapas, una constelación real por agente del universo PP, cada
+  estrella es una pregunta REAL de la encuesta (no placeholder):
+
+  1. NOIZ (ruido rojo con estática) — entrada al universo.
+  2. VEGA (hexágono, azul eléctrico) — estrategia: objetivos y público.
+  3. LYRA (onda de sonido, verde esmeralda) — mensaje: qué comunica y cómo habla.
+  4. KROMA (espiral áurea, violeta) — visual: la imagen de la marca.
+  5. SOL (sol con rayos, dorado ámbar) — comunidad: engagement y clientes.
+  6. CIRO (pulso en el pecho) — las 4 constelaciones convergen en el núcleo ya
+     existente (rojo+morado = "el ADN de la marca"), NOIZ se apaga del todo.
+
+  Formas de cada constelación: Sebas confirmó que no hay referencias externas,
+  que se diseñan a partir de la ficha técnica de cada personaje (rol, sigilo,
+  personalidad, color) en Diseño/Universo/PERSONAJES/*/ficha_tecnica.txt:
+  - VEGA: sigilo real = "hexágono de circuito... seis nodos conectados — como
+    las estrellas de una constelación". Reusa el asset real
+    Diseño/Universo/PERSONAJES/VEGA/Pilar_VEGA/vega_constelacion.png.
+  - LYRA: sigilo real = "burbuja de diálogo + onda de frecuencia sonora" → la
+    constelación es una onda senoidal.
+  - KROMA: sigilo real = "espiral áurea construida de polígonos geométricos" →
+    espiral con ángulo dorado (137.5°), radio creciente.
+  - SOL: sigilo real = "sol radiante con doce rayos triangulares + nodos de red
+    conectados entre los rayos" → 12 rayos a 30° cada uno; 9 preguntas reales
+    ocupan 9 de los 12 rayos (los otros 3 quedan solo decorativos, parte de la
+    forma completa del sol).
+
+  REPARTO DE LAS PREGUNTAS REALES (de evaluacion_marca.html, sin inventar
+  ninguna) — 29 campos reales en total:
+  - VEGA (6, estrategia/público): cliente_quien, cliente_freno, cliente_claridad,
+    meta_90dias, meta_inversion, meta_cuando.
+  - LYRA (4, mensaje/voz): marca_personalidad, marca_diferenciador,
+    contenido_formato, contenido_quien.
+  - KROMA (6, visual): marca_nombre, marca_tipo, marca_sector, identidad,
+    marca_tiempo, contenido_material.
+  - SOL (9, comunidad/clientes): contenido_redes, contenido_frecuencia,
+    contenido_interaccion, ventas_redes, ventas_canal, ventas_mensual,
+    ventas_precio, ventas_cobro, ventas_capacidad.
+  - Al llegar a CIRO (antes del cierre): meta_como_conocio ("¿cómo conociste a
+    Prospecting People?") — tiene más sentido ahí que forzada en una de las 4,
+    porque Ciro es quien conecta lo humano con el sistema.
+  - 3 campos de texto opcional (cliente_problema, meta_expectativas) quedan
+    anidados como una pregunta de seguimiento dentro de su estrella relacionada
+    (cliente_quien y meta_90dias) en vez de ser una estrella aparte — no se
+    pierde ninguno, solo no cada uno es su propio punto.
+  - Los datos de contacto (responsable/correo/celular/instagram) siguen siendo
+    el paso final después de CIRO, sin cambios — eso ya funciona.
+  Esta prueba muestra el texto real de cada pregunta y el recorrido completo;
+  el guardado/envío a Formspree y la lógica de puntaje se conectan cuando se
+  apruebe el rumbo (eso vive en evaluacion_marca.html, no se toca aquí).
+
+  REDUCCIÓN A 12 PREGUNTAS (19 dic 2026, palabras citadas de Sebas: "Deberíamos
+  reducir las preguntas... ya se vuelve como aburridor"; punto de partida de
+  Cleo: ~3 por personaje): cada constelación CONSERVA su forma completa
+  (hexágono/onda/espiral/sol con el mismo número de nodos que antes), pero
+  solo 3 nodos por constelación llevan pregunta real; el resto quedan como
+  puntos pequeños y tenues, decorativos, sin click — así se ve la figura
+  completa igual que antes, solo que el recorrido es más corto. Quedan:
+  - VEGA: cliente_quien, meta_inversion, meta_cuando (fuera: cliente_freno,
+    cliente_claridad, meta_90dias).
+  - LYRA: marca_personalidad, marca_diferenciador, contenido_formato (fuera:
+    contenido_quien).
+  - KROMA: marca_nombre, identidad, contenido_material (fuera: marca_tipo,
+    marca_sector, marca_tiempo).
+  - SOL: contenido_redes, contenido_frecuencia, ventas_mensual (fuera:
+    contenido_interaccion, ventas_redes, ventas_canal, ventas_precio,
+    ventas_cobro, ventas_capacidad).
+  Elegidas por cubrir lo mínimo que la evaluación necesita para armar el ADN
+  y el resultado (una de "quién me compra", una de inversión/tamaño y una de
+  tiempos/canal por personaje) — a confirmar con Sebas cuáles de las que
+  salieron cree que SÍ hacen falta.
+
+  FINAL (ADN) REDISEÑADO (mismo día, palabras citadas de Sebas): "el rombo
+  (la esfera de alambre) se pierde y se desintegra, y de esos puntos nace el
+  ADN... nada de cartel ni de difuminar el fondo" mientras se arma, y
+  "después del ADN, el cartel final: agendar la llamada o escribir al
+  WhatsApp, junto con la evaluación". Antes el núcleo/halo/capa se
+  INTENSIFICABA (escala 1.6x) a la vez que aparecía un cartel con texto largo
+  encima — ahora se INVIERTE: el rombo se encoge y se desvanece (desintegra)
+  mientras las 12 estrellas arman la doble hélice sin nada tapándola, y el
+  cartel con el CTA real solo aparece cuando la desintegración termina.
+
+  ADN FINAL — DOBLE HÉLICE REAL (mismo día, tras ver 1c669a5, dos referencias
+  de Sebas: un ADN rojo sólido 3D que le gustó por la forma, y uno morado de
+  partículas/líneas que le gustó por el estilo): se combinan ambas — la FORMA
+  del primero (doble hélice 3D con peldaños, girando) con el ESTILO del
+  segundo (partículas redondas como estrellas, brillo suave, nunca píxeles
+  cuadrados). Colores rojo y blanco, fondo bien oscuro (ya lo era) para
+  contraste. Las 12 esferas vivían en 4 THREE.Group distintos (uno por hub)
+  y no podían girar juntas como una sola pieza rígida — ahora se reparentan
+  (remove/add, en coordenadas mundiales) a un grupo único "adnGroup" en el
+  origen solo durante esta fase, y vuelven a su constelación original al
+  reiniciar. Las líneas de las dos hebras + los peldaños se recalculan cada
+  frame porque las esferas siguen en vuelo. Revisado con Nemotron: el
+  reparenting manual es seguro si se guarda la posición local original antes
+  de mover (ya se guardaba en origPos), y las líneas necesitan
+  needsUpdate=true cada frame tras tocar su BufferGeometry a mano.
+
+  ADN FINAL — SEGUNDA VUELTA (mismo día, tras ver 3e5f9b5): el cartel
+  centrado tapaba el ADN y la hélice de 12 esferas grandes no se leía bien.
+  Pedido de Sebas: 1) cartel transparente, a un lado, ADN en el espacio
+  libre sin taparse; 2) el ADN hecho de muchas bolitas pequeñas (como las
+  partículas del fondo), nada de 12 estrellas grandes con líneas; 3) que se
+  note la curva y que "vaya subiendo"; 4) un pedacito de molécula suelto
+  flotando al lado, "como mostrando lo que extrajimos" (nueva referencia:
+  hélice de partículas + fragmento suelto). Colores rojo y blanco, fondo
+  oscuro, sin cambios. Las 12 estrellas de las preguntas ya cumplieron su
+  función — ahora solo se apagan; el ADN es una nube de partículas aparte
+  (un solo THREE.Points, no 12 meshes), con un "crecimiento" de abajo hacia
+  arriba vía geometry.setDrawRange() (confirmado con Nemotron: patrón
+  válido, con cuidado de que el sort por altura deje los puntos bajos
+  primero). El cartel se movió a un panel angosto pegado a la derecha, sin
+  caja sólida; la cámara mira un poco a la derecha del origen (sin moverse
+  de sitio) para que el ADN, que sigue centrado en el origen, quede del
+  lado izquierdo, libre.
+
+  ADN FINAL — TERCERA VUELTA (mismo día, tras ver 2e6abb9, dos capturas:
+  pregunta 2/3 de SOL y el final): 1) durante las preguntas, el fondo debe
+  "interactuar más" y subir de intensidad con cada pregunta, para que se
+  sienta cada vez más cerca — se agregó un vignette (#intensidadOverlay,
+  distinto de NOIZ, que sigue solo al principio) + densidad de niebla +
+  distancia de zoom de cámara, los tres subiendo progresivamente según
+  cuántas de las 12 preguntas ya se respondieron (progresoGlobal()).
+  2) el pedacito de molécula suelto (la referencia nueva de la vuelta
+  anterior) no le gustó — se quitó por completo. 3) el ADN central sí le
+  gustó pero "las bolitas casi no se ven" y pidió que "complete la
+  pantalla" — se agrandó el tamaño/opacidad de las partículas y las
+  proporciones de la hélice (más alta, más ancha, más densa). Luego, en el
+  mismo día, dos correcciones más: el cartel final vuelve a ser oscuro/sólido
+  (NO transparente — revierte el pedido de la vuelta anterior) pero un poco
+  más grande; y las dos "P" del logo usan los colores reales de PP
+  (rojo+morado, sin el amarillo que tenía el degradado "ADN" genérico de
+  antes). Pedido de música con ElevenLabs que acompañe la tensión: NO
+  implementado todavía — el conector voicestudio está caído esta sesión
+  (ECONNREFUSED) y la llave de ElevenLabs ya conocida es de plan gratuito
+  sin acceso a generación por API (confirmado en una sesión anterior); no se
+  inventó ni se buscó una llave nueva, se avisó en el buzón para que Sebas
+  la pase directo si quiere seguir con esto.
+
+  PREGUNTAS INTERACTIVAS + CTA FINAL (mismo día, tras aprobar af846ba: "Perfecto.
+  Está perfecto, sí me gustó."): 1) "Ya lo pueden montar con las preguntas para
+  responder" — las 12 preguntas pasan de ser un botón de paso directo a tener
+  opciones reales (texto / opción única / opción múltiple), con el botón
+  "Responder y continuar" deshabilitado (atributo disabled nativo, no solo
+  estilo) hasta que la respuesta sea válida. Tipo/opciones/puntaje de cada
+  pregunta se tomaron EXACTOS de evaluacion_marca.html (QUESTIONS), sin
+  inventar ninguno — los 3 campos que ahí llevan puntaje (identidad,
+  contenido_material, contenido_frecuencia, 15 pts c/u, máx 45) se marcan con
+  scored:true para la puntuación que se arma en la siguiente vuelta. Las
+  respuestas se guardan en `respuestas` y se envían a Formspree (mismo
+  endpoint real que evaluacion_marca.html, /f/mdeenypj) al llegar a irAFinal(),
+  best-effort (si falla el fetch no bloquea la animación del ADN). 2) "Al
+  final quiero que diga agendar llamada o reclamar PDF... que no haya
+  WhatsApp" — se quitó el botón de WhatsApp del cartel final; quedan solo dos
+  CTA: "Agendar llamada" y "Reclamar PDF", ambos href="#" como placeholder
+  (avisado en el buzón: falta el link real de agendar y falta conectar el PDF
+  real, que se arma en la siguiente vuelta junto con la puntuación).
+
+  SISTEMA DE MOVIMIENTO ÚNICO (pedido explícito de Sebas: "mismas duraciones y
+  curvas en todo, color por pilar") — ver objeto MOTION más abajo: un solo lugar
+  con las duraciones/easings de GSAP que usa toda la página, nunca un número
+  mágico repetido suelto.
+
+  BOTONES <300ms + NEMOTRON (revisado con Nemotron antes de escribir esta
+  versión, no después — a pedido explícito de Sebas, que además notó que en la
+  prueba del cubo no se consultó):
+  - Nemotron confirmó: el handler de click NO debe leer layout del DOM
+    (offsetHeight/getBoundingClientRect) porque fuerza reflow síncrono — aquí
+    los handlers solo llaman gsap.to()/gsap.killTweensOf() sobre objetos ya
+    creados, nunca miden el DOM.
+  - Nemotron recomendó gsap.killTweensOf() antes de cada tween nuevo sobre el
+    mismo objeto (más robusto que deshabilitar el botón) para los clicks de
+    "responder una estrella" — aplicado así. El botón SÍ se deshabilita
+    brevemente solo durante los viajes grandes de cámara entre constelaciones
+    (ahí sí hace falta evitar reentrancia real del estado, son casos distintos).
+  - Nemotron recomendó un pool fijo de chispas reusadas en vez de crear/destruir
+    geometría en cada click (evita presión sobre el GC / micro-tirones) —
+    implementado como SPARK_POOL más abajo.
+
+  Se mantiene sin tocar: el fondo 3D de siempre (núcleo rojo/morado, partículas
+  de 5 colores con destellos), la paleta de PP, la P de "People" con el
+  degradado del ADN. Archivo de prueba aparte — NO toca evaluacion_marca.html
+  ni las pruebas anteriores (cubo queda descartado, fondo_3d sigue siendo la
+  referencia de color).
+-->
+<style>
+  * { box-sizing: border-box; }
+  /* Pedido de Sebas, 2da vez: "casi no se nota" — #020203 ya estaba casi
+     negro, así que bajarlo un poco más seguía siendo imperceptible. Nemotron
+     sugirió #111111/#0a0a0a para "dejar una rendija de información de color y
+     evitar banding", pero esos valores son MÁS CLAROS que #020203, no más
+     oscuros — contradice lo pedido. Se va a negro puro (#000000, la otra
+     opción que Nemotron mencionó), que es la única forma de que realmente se
+     note "más oscuro" partiendo de un fondo que ya era casi negro. Mismo
+     valor en los 3 lugares que deben coincidir (CSS, clearColor del
+     renderer, color de la niebla). */
+  html, body { margin: 0; padding: 0; background: #000000; overflow: hidden; height: 100%; }
+  body { color: #F6F4F8; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #fallback {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(900px 600px at 20% 20%, rgba(255,31,61,.18), transparent 60%),
+                radial-gradient(900px 600px at 80% 80%, rgba(0,191,255,.18), transparent 60%);
+    display: none;
+  }
+  #noizOverlay {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(255,0,0,.35) 100%);
+    opacity: 0.9; transition: opacity 0.4s linear;
+  }
+  /* Pedido de Sebas: el fondo debe "interactuar más" y sentirse "más cerca"
+     con cada pregunta — vignette aparte de NOIZ (que sigue solo al
+     principio), sube de opacidad progresivamente con progresoGlobal(). */
+  #intensidadOverlay {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(130% 95% at 50% 50%, transparent 30%, rgba(139,43,255,.55) 100%);
+    opacity: 0;
+  }
+  .badge {
+    position: fixed; top: max(18px, env(safe-area-inset-top, 0px)); right: max(18px, env(safe-area-inset-right, 0px));
+    z-index: 3; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #8A8A98; background: rgba(20,20,27,.55); border: 1px solid #23232E;
+    border-radius: 99px; padding: 6px 12px; backdrop-filter: blur(3px);
+  }
+  .brand {
+    position: fixed; top: max(18px, env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px));
+    z-index: 3; font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif; font-weight: 400;
+    font-size: 1.7rem; letter-spacing: 0.03em; color: #F6F4F8;
+  }
+  /* Sebas, 3ra vez: "no me gustan para nada" — se quita por completo el
+     efecto de gema/neón (gradiente, stroke, glow, barrido animado). Pedido
+     explícito, simple: "Prospecting" en blanco, "People" en rojo, y ya. */
+  .brand .p-adn { color: #FF0302; }
+  #cargandoTxt {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 3; pointer-events: none; opacity: 0;
+    font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.4rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #F6F4F8; text-shadow: 0 0 18px rgba(255,255,255,.35);
+  }
+  #cargandoTxt .puntos { animation: puntosParpadeo 1.2s steps(1) infinite; }
+  @keyframes puntosParpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+  .hud {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
+    padding: 0 max(24px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .hud .tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; transition: color 0.3s ease; }
+  .hud .progreso { font-size: 0.78rem; color: #8A8A98; }
+  .btn {
+    pointer-events: auto; cursor: pointer; border: 1.5px solid #23232E; border-radius: 99px;
+    padding: 12px 22px; font-size: 0.85rem; font-weight: 600; color: #F6F4F8;
+    background: rgba(20,20,27,.65); backdrop-filter: blur(3px);
+    transition: border-color .15s ease, background .15s ease, opacity .15s ease; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--acc, #00BFFF); }
+  .btn.primary { background: linear-gradient(100deg, var(--acc, #00BFFF), #8B2BFF); border: none; }
+
+  #panelPregunta {
+    position: fixed; left: 50%; bottom: 100px; z-index: 4; transform: translateX(-50%);
+    width: min(440px, calc(100vw - 48px)); padding: 20px 22px; border-radius: 16px;
+    background: color-mix(in srgb, #0D0D12 70%, transparent); backdrop-filter: blur(6px);
+    border: 1px solid color-mix(in srgb, var(--acc, #00BFFF) 35%, #23232E);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--acc, #00BFFF) 22%, transparent);
+    opacity: 0; pointer-events: none; transition: opacity .22s ease;
+  }
+  #panelPregunta.show { opacity: 1; pointer-events: auto; }
+  #panelPregunta .eyebrow { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc, #00BFFF); margin-bottom: 8px; }
+  #panelPregunta h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.5rem; margin: 0 0 6px; line-height: 1.15; }
+  #panelPregunta .sub { font-size: 0.78rem; color: #8A8A98; margin: 0; }
+  #panelPregunta .btn { margin-top: 16px; width: 100%; text-align: center; }
+  /* Opciones de respuesta real por pregunta (texto / única / múltiple) —
+     pedido de Sebas: "ya lo pueden montar con las preguntas para responder". */
+  #panelOpciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; }
+  #panelOpciones .opt {
+    cursor: pointer; border: 1.5px solid #23232E; border-radius: 99px; padding: 8px 14px;
+    font-size: 0.78rem; color: #C9C9D2; background: rgba(255,255,255,.04);
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  #panelOpciones .opt:hover { border-color: var(--acc, #00BFFF); }
+  #panelOpciones .opt.selected { background: var(--acc, #00BFFF); border-color: var(--acc, #00BFFF); color: #05050A; font-weight: 600; }
+  #panelOpciones input[type="text"] {
+    width: 100%; margin: 2px 0 2px; padding: 10px 12px; border-radius: 10px;
+    border: 1.5px solid #23232E; background: rgba(255,255,255,.04); color: #F6F4F8;
+    font-size: 0.85rem; font-family: 'Inter', sans-serif;
+  }
+  #panelOpciones input[type="text"]:focus { outline: none; border-color: var(--acc, #00BFFF); }
+  #btnAccion:disabled { opacity: .4; cursor: not-allowed; }
+
+  #panelNoiz {
+    position: fixed; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .5s ease;
+  }
+  #panelNoiz.show { opacity: 1; pointer-events: auto; }
+  #panelNoiz .card {
+    max-width: 440px; width: calc(100% - 48px); padding: 28px 24px; border-radius: 16px; text-align: center;
+    background: color-mix(in srgb, #0D0D12 75%, transparent); backdrop-filter: blur(6px);
+  }
+  #panelNoiz h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.8rem; margin: 0 0 12px; }
+  /* El cartel va a un lado (pegado a la derecha, no tapa el ADN que queda
+     del lado izquierdo) — eso sigue. Pero Sebas pidió que ya NO sea
+     transparente ("se queda oscuro, no transparente") y que sea un poco
+     más grande que antes. */
+  #panelFinal {
+    position: fixed; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: flex-end;
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+    opacity: 0; pointer-events: none; transition: opacity .5s ease;
+  }
+  #panelFinal.show { opacity: 1; pointer-events: auto; }
+  #panelFinal .card {
+    max-width: 390px; width: min(390px, 88vw); padding: 30px 26px; border-radius: 18px; text-align: center;
+    background: color-mix(in srgb, #0D0D12 85%, transparent); backdrop-filter: blur(8px);
+    border: 1px solid color-mix(in srgb, #00FFFF 35%, #23232E);
+  }
+  /* Sebas (19 dic, viendo el resultado real): "este degradado siento que no
+     es muy prospecting people" — el botón primario hereda var(--acc), que acá
+     ya quedó en el color de la última constelación visitada (ej. SOL ámbar en
+     constancia/crecimiento), mezclado con un morado genérico (#8B2BFF) sin
+     relación con la marca. Paleta real de PP: rojo #FF0302 + morado #7903FF,
+     con el morado como acento BREVE, no la mitad del botón — por eso va casi
+     todo en rojo y el morado solo entra al final del degradado. Se sobreescribe
+     acá, sin tocar el estilo de #panelPregunta .btn (ese sí debe seguir el
+     color de cada agente mientras se responde). */
+  #panelFinal .btn.primary { background: linear-gradient(100deg, #FF0302 0%, #FF0302 72%, #7903FF 100%); }
+  #panelFinal h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2rem; margin: 0 0 14px; }
+  #panelFinal p { font-size: 0.92rem; color: #8A8A98; margin: 0 0 18px; }
+  /* Puntuación/diagnóstico del perfil (pedido aparte de Sebas) — texto propio,
+     NUNCA un precio (regla dura repetida en el mismo pedido). */
+  #panelFinalDiagnostico { font-size: 0.88rem; color: #F6F4F8; font-weight: 600; margin: 0 0 10px; }
+  .final-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+  .final-cta a { text-decoration: none; flex: 1 1 auto; }
+  /* NOIZ: "entrar sin que se vea el recuadro" — sin caja, solo título + botón flotando sobre la escena */
+  #panelNoiz .card { background: none; backdrop-filter: none; border: none; box-shadow: none; padding: 0; }
+  #panelNoiz h2 { text-shadow: 0 0 20px rgba(255,0,0,.4); }
+  .btn-entrar-circular {
+    pointer-events: auto; cursor: pointer; width: 84px; height: 84px; border-radius: 50%;
+    background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.55);
+    backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
+    margin: 6px auto 4px; transition: background .15s ease, transform .15s ease;
+  }
+  .btn-entrar-circular:hover { background: rgba(255,255,255,0.22); transform: scale(1.05); }
+  .btn-entrar-circular svg { width: 26px; height: 26px; margin-left: 4px; fill: #ffffff; }
+  .entrar-lbl { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8A8A98; margin: 0; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+<div id="fallback"></div>
+<div id="noizOverlay"></div>
+<div id="intensidadOverlay"></div>
+<div class="badge">Prueba de rumbo — constelaciones (VEGA·LYRA·KROMA·SOL·CIRO)</div>
+<div class="brand">Prospecting <span class="p-adn">People</span></div>
+<div id="cargandoTxt">Cargando<span class="puntos">...</span></div>
+<!-- Pedido de Sebas: "música con ElevenLabs que acompañe esa tensión que
+     sube" — ambiente generado (eleven_text_to_sound_v2, ~28s), su volumen se
+     controla en JS según progresoGlobal(), no con autoplay silencioso. -->
+<audio id="audioTension" src="assets/tension_adn.mp3" preload="auto" loop></audio>
+
+<div class="hud">
+  <div>
+    <div class="tag" id="tagTxt">Entrando al universo</div>
+    <div class="progreso" id="progresoTxt"></div>
+  </div>
+</div>
+
+<div id="panelNoiz" class="show">
+  <div class="card">
+    <h2>El ruido ya está ahí</h2>
+    <button class="btn-entrar-circular" id="btnEntrarNoiz" aria-label="Entrar al universo">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <p class="entrar-lbl">Entrar</p>
+  </div>
+</div>
+
+<div id="panelPregunta">
+  <div class="eyebrow" id="panelEyebrow">—</div>
+  <h2 id="panelPreguntaTexto">—</h2>
+  <p class="sub" id="panelSub"></p>
+  <div id="panelOpciones"></div>
+  <button class="btn primary" id="btnAccion">Responder y continuar →</button>
+</div>
+
+<div id="panelFinal">
+  <div class="card">
+    <h2>Tu ADN está listo</h2>
+    <p id="panelFinalDiagnostico"></p>
+    <p>Esto es solo el preview — la evaluación completa con tus respuestas llega por aquí.</p>
+    <!-- Pedido de Sebas: "al final quiero que diga agendar llamada o
+         reclamar PDF. Y ya. Que no haya WhatsApp." Se quitó el botón de
+         WhatsApp. "Reclamar PDF" se conecta de verdad en irAFinal() según el
+         perfil calculado (PDF_FILES), apuntando a uno de los 3 PDFs reales en
+         assets/pdfs/. "Agendar llamada" apunta al link real de agenda de
+         Sebas (encontrado en Web/link.html, el mismo que usa el bio-link). -->
+    <div class="final-cta">
+      <a class="btn primary" href="https://calendar.app.google/ZCtwzvDKD2kdrCvf7" id="btnAgendar" target="_blank" rel="noopener">Agendar llamada</a>
+      <a class="btn" href="#" id="btnReclamarPdf" target="_blank" rel="noopener" download>Reclamar PDF</a>
+    </div>
+    <button class="btn" id="btnVolver">← Volver a probar desde el inicio</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var canvas = document.getElementById("gl");
+  var fallback = document.getElementById("fallback");
+  var noizOverlay = document.getElementById("noizOverlay");
+  var intensidadOverlay = document.getElementById("intensidadOverlay");
+  var audioTension = document.getElementById("audioTension");
+  var cargandoTxt = document.getElementById("cargandoTxt");
+  var btnAccion = document.getElementById("btnAccion");
+  var btnEntrarNoiz = document.getElementById("btnEntrarNoiz");
+  var btnVolver = document.getElementById("btnVolver");
+  var btnReclamarPdf = document.getElementById("btnReclamarPdf");
+  var panelNoiz = document.getElementById("panelNoiz");
+  var panelPregunta = document.getElementById("panelPregunta");
+  var panelPreguntaTexto = document.getElementById("panelPreguntaTexto");
+  var panelEyebrow = document.getElementById("panelEyebrow");
+  var panelSub = document.getElementById("panelSub");
+  var panelOpciones = document.getElementById("panelOpciones");
+  var panelFinal = document.getElementById("panelFinal");
+  var panelFinalDiagnostico = document.getElementById("panelFinalDiagnostico");
+  var progresoTxt = document.getElementById("progresoTxt");
+  var tagTxt = document.getElementById("tagTxt");
+
+  if (typeof THREE === "undefined" || typeof gsap === "undefined") {
+    canvas.style.display = "none";
+    fallback.style.display = "block";
+    btnAccion.disabled = true;
+    return;
+  }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isMobile = window.innerWidth < 700;
+
+  // ── sistema de movimiento único de PP — una sola fuente de duraciones/curvas ──
+  var MOTION = {
+    camMove: { duration: 2.0, ease: "power2.inOut" },
+    nodeIgnite: { duration: 0.45, ease: "back.out(1.6)" },
+    nodePulse: { duration: 0.7, ease: "sine.inOut" },
+    spark: { duration: 0.5, ease: "power1.inOut" },
+    panelFade: { duration: 0.22, ease: "power1.out" },
+    centerPulse: { duration: 0.3, ease: "sine.out" },
+    starZoom: { duration: 0.9, ease: "power2.inOut" }
+  };
+
+  var COLORS = {
+    red: 0xFF1F3D, yellow: 0xFFD60A, blue: 0x1FA2FF, green: 0x22E678,
+    purple: 0x8B2BFF, lightBlue: 0x8EE3FF, noiz: 0xFF0000, ciro: 0x00FFFF
+  };
+  var AGENTES = {
+    vega: 0x00BFFF, lyra: 0x00C957, kroma: 0xBF00FF, sol: 0xFFB300
+  };
+
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  renderer.setClearColor(0x000000, 1);
+
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x000000, 0.045);
+
+  var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 150);
+  var camBase = { x: 0, y: 0, z: 9 };
+  var camLook = { x: 0, y: 0, z: 0 };
+  camera.position.set(camBase.x, camBase.y, camBase.z);
+
+  // Pedido de Sebas: "que las cámaras roten más y sea mucho más
+  // interactivo" — antes cada transición era un gsap.to en línea recta sobre
+  // camBase.x/y/z. Nemotron confirmó que una curva Bezier cuadrática manual
+  // (sin librería de motion path) es la forma más liviana de lograr un
+  // "orbiteo" en vez de un corte recto: se anima un escalar t de 0 a 1 y se
+  // interpola posición con la fórmula de Bernstein, usando un punto de
+  // control lateral (perpendicular, no sobre la línea recta) para que la
+  // cámara se curve en vez de ir directo. El signo del lateral alterna cada
+  // vez (arcoSigno) para que la cámara "serpentee" izquierda/derecha en vez
+  // de curvar siempre hacia el mismo lado.
+  var arcoSigno = 1;
+  var _camArcoTween = null;
+  function moverCamaraEnArco(destino, duration, ease, lateralX, lateralY) {
+    var inicio = { x: camBase.x, y: camBase.y, z: camBase.z };
+    arcoSigno *= -1;
+    var control = {
+      x: (inicio.x + destino.x) / 2 + lateralX * arcoSigno,
+      y: (inicio.y + destino.y) / 2 + lateralY * arcoSigno,
+      z: (inicio.z + destino.z) / 2
+    };
+    if (_camArcoTween) _camArcoTween.kill();
+    var o = { t: 0 };
+    _camArcoTween = gsap.to(o, {
+      t: 1, duration: duration, ease: ease,
+      onUpdate: function () {
+        var t = o.t, mt = 1 - t;
+        var a = mt * mt, b = 2 * mt * t, c = t * t;
+        camBase.x = a * inicio.x + b * control.x + c * destino.x;
+        camBase.y = a * inicio.y + b * control.y + c * destino.y;
+        camBase.z = a * inicio.z + b * control.z + c * destino.z;
+      }
+    });
+  }
+
+  function makeGlowTexture(hexCenter, hexEdge) {
+    var size = 256;
+    var c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    var g = c.getContext("2d");
+    var grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, "#" + hexCenter.toString(16).padStart(6, "0"));
+    grad.addColorStop(0.55, "#" + hexEdge.toString(16).padStart(6, "0"));
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grad; g.fillRect(0, 0, size, size);
+    return new THREE.CanvasTexture(c);
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  // FONDO DE SIEMPRE (f63f5bb) — núcleo rojo+morado, capa azul clarito,
+  // partículas de 5 colores con destellos. Sin cambios. Vive en el origen —
+  // al final (CIRO) se intensifica para representar "el ADN de la marca".
+  // ══════════════════════════════════════════════════════════════════════
+  var nucleoGeo = new THREE.IcosahedronGeometry(0.85, 0);
+  var nucleoMat = new THREE.MeshBasicMaterial({ color: COLORS.red, wireframe: true, transparent: true, opacity: 0.9 });
+  var nucleo = new THREE.Mesh(nucleoGeo, nucleoMat);
+  scene.add(nucleo);
+  var nucleoHaloGeo = new THREE.IcosahedronGeometry(0.98, 0);
+  var nucleoHaloMat = new THREE.MeshBasicMaterial({ color: COLORS.purple, wireframe: true, transparent: true, opacity: 0.5 });
+  var nucleoHalo = new THREE.Mesh(nucleoHaloGeo, nucleoHaloMat);
+  scene.add(nucleoHalo);
+  var capaGeo = new THREE.IcosahedronGeometry(1.6, 1);
+  var capaMat = new THREE.MeshBasicMaterial({ color: COLORS.lightBlue, wireframe: true, transparent: true, opacity: 0.55 });
+  var capa = new THREE.Mesh(capaGeo, capaMat);
+  scene.add(capa);
+  var glowTex = makeGlowTexture(COLORS.red, COLORS.purple);
+  var glowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55 });
+  var glow = new THREE.Sprite(glowMat);
+  glow.scale.set(7, 7, 1);
+  glow.position.set(0, 0, -0.5);
+  scene.add(glow);
+
+  var particleCount = isMobile ? 90 : 220;
+  var positions = new Float32Array(particleCount * 3);
+  var colorsArr = new Float32Array(particleCount * 3);
+  var baseColorArr = new Float32Array(particleCount * 3);
+  var palette = [
+    new THREE.Color(COLORS.red), new THREE.Color(COLORS.yellow), new THREE.Color(COLORS.blue),
+    new THREE.Color(COLORS.green), new THREE.Color(COLORS.purple)
+  ];
+  var radii = new Float32Array(particleCount);
+  var angles0 = new Float32Array(particleCount);
+  var speeds = new Float32Array(particleCount);
+  var heights = new Float32Array(particleCount);
+  var twinklePhase = new Float32Array(particleCount);
+  var twinkleSpeed = new Float32Array(particleCount);
+  var flashTimer = new Float32Array(particleCount);
+  var flashStrength = new Float32Array(particleCount);
+  for (var i = 0; i < particleCount; i++) {
+    var r = 2.4 + Math.random() * 3.2;
+    var a = Math.random() * Math.PI * 2;
+    radii[i] = r; angles0[i] = a; speeds[i] = 0.08 + Math.random() * 0.1;
+    heights[i] = (Math.random() - 0.5) * 3.2;
+    twinklePhase[i] = Math.random() * Math.PI * 2;
+    twinkleSpeed[i] = 0.6 + Math.random() * 1.4;
+    flashTimer[i] = 0; flashStrength[i] = 0;
+    var col = palette[i % palette.length];
+    positions[i * 3] = Math.cos(a) * r;
+    positions[i * 3 + 1] = heights[i];
+    positions[i * 3 + 2] = Math.sin(a) * r;
+    baseColorArr[i * 3] = col.r; baseColorArr[i * 3 + 1] = col.g; baseColorArr[i * 3 + 2] = col.b;
+    colorsArr[i * 3] = col.r; colorsArr[i * 3 + 1] = col.g; colorsArr[i * 3 + 2] = col.b;
+  }
+  var particleGeo = new THREE.BufferGeometry();
+  particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  particleGeo.setAttribute("color", new THREE.BufferAttribute(colorsArr, 3));
+  var particleMat = new THREE.PointsMaterial({ size: isMobile ? 0.07 : 0.06, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+  var particles = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles);
+
+  // ══════════════════════════════════════════════════════════════════════
+  // NOIZ — ruido rojo (entrada). Se probó un campo de partículas con jitter
+  // y luego una imagen generada con APIMart (ruido atrapando un rombo); Sebas
+  // pidió quitar ambas cosas: "ese fondo rojo no es Noiz" y debe verse SOLO
+  // al principio, no como fondo permanente. Ahora NOIZ es solo el vignette
+  // rojo (#noizOverlay, CSS) + el título breve del panel de entrada — se
+  // desvanece apenas se entra a VEGA (ver btnEntrarNoiz más abajo), nunca
+  // vuelve a aparecer. El fondo 3D de siempre (núcleo rojo/morado, capa azul
+  // clarito, partículas de colores) es el único fondo permanente, como pidió
+  // Sebas ("usar el fondo de la versión anterior, que le gustó más").
+  // ══════════════════════════════════════════════════════════════════════
+
+  // ══════════════════════════════════════════════════════════════════════
+  // CONSTRUCTOR GENÉRICO DE CONSTELACIÓN — una sola función para las 4
+  // (VEGA/LYRA/KROMA/SOL): cada una es un THREE.Group posicionado en su "hub",
+  // con estrellas en coordenadas LOCALES (así el grupo entero se puede mover
+  // de una pieza en la convergencia final con un solo gsap.to en .position).
+  // ══════════════════════════════════════════════════════════════════════
+  function construirConstelacion(cfg) {
+    var grupo = new THREE.Group();
+    grupo.position.copy(cfg.hub);
+    scene.add(grupo);
+
+    var glowTexLocal = makeGlowTexture(cfg.color, cfg.color);
+    // totalNodos/activeIndices (reducción a 12 preguntas, 19 dic 2026):
+    // conserva la forma completa de la constelación (todos los nodos), pero
+    // solo los nodos en activeIndices llevan pregunta real y son clicables;
+    // el resto son puntos pequeños y tenues, solo decorativos.
+    var totalNodos = cfg.totalNodos || cfg.preguntas.length;
+    var activeIndices = cfg.activeIndices || cfg.preguntas.map(function (_, i) { return i; });
+    // Geometría compartida activa/decorativa (en vez de una SphereGeometry
+    // nueva por nodo) — configurarRama() necesita poder RE-asignar cuál
+    // geometría usa cada nodo cuando cambia de rama, sin crear/destruir
+    // buffers en cada reinicio.
+    var geoGrande = new THREE.SphereGeometry(0.11, 16, 16);
+    var geoChica = new THREE.SphereGeometry(0.055, 16, 16);
+    var nodos = [];
+    var estrellas = [];
+    for (var i = 0; i < totalNodos; i++) {
+      var off = cfg.layoutFn(i, totalNodos);
+      var activeAt = activeIndices.indexOf(i);
+      var esActiva = activeAt !== -1;
+      var geo = esActiva ? geoGrande : geoChica;
+      var mat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: esActiva ? 0.3 : 0.16 });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(off.x, off.y, off.z);
+      grupo.add(mesh);
+      var gmat = new THREE.SpriteMaterial({ map: glowTexLocal, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: esActiva ? 0.12 : 0 });
+      var gspr = new THREE.Sprite(gmat);
+      gspr.scale.set(esActiva ? 1.1 : 0.6, esActiva ? 1.1 : 0.6, 1);
+      gspr.position.copy(mesh.position);
+      grupo.add(gspr);
+      var nodo = { mesh: mesh, mat: mat, glow: gspr, glowMat: gmat, origPos: { x: off.x, y: off.y, z: off.z }, pregunta: esActiva ? cfg.preguntas[activeAt] : null };
+      nodos.push(nodo);
+      if (esActiva) estrellas.push(nodo);
+    }
+    var aristas = [];
+    for (var e = 0; e < totalNodos - 1; e++) {
+      var pa = nodos[e].mesh.position, pb = nodos[e + 1].mesh.position;
+      var egeo = new THREE.BufferGeometry().setFromPoints([pa, pb]);
+      var emat = new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.14 });
+      grupo.add(new THREE.Line(egeo, emat));
+      aristas.push(emat);
+    }
+    var pulsoGeo = new THREE.SphereGeometry(0.1, 16, 16);
+    var pulsoMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.3 });
+    var pulso = new THREE.Mesh(pulsoGeo, pulsoMat);
+    grupo.add(pulso);
+
+    return { cfg: cfg, grupo: grupo, estrellas: estrellas, nodos: nodos, aristas: aristas, pulso: pulso, pulsoMat: pulsoMat, glowTex: glowTexLocal, geoGrande: geoGrande, geoChica: geoChica };
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  // ÁRBOL DE RAMAS (pedido de Sebas, ronda posterior a e46cbb3): "según lo
+  // que responda, sigue unas preguntas o salta a otras". Primer corte en
+  // VEGA ("¿Tu marca ya vende por Instagram?" — pregunta real ventas_redes
+  // de evaluacion_marca.html, scored, 3 opciones) decide por cuál de 3 ramas
+  // sigue el usuario; cada rama visita un subconjunto distinto de nodos de
+  // LYRA/KROMA/SOL (algunas constelaciones se saltan del todo, ej. la rama
+  // "base" nunca visita SOL) y termina en el mismo ADN final + los mismos 3
+  // perfiles (arranque/construcción/sólida) de siempre. Unas 6 preguntas por
+  // persona (1 gate + 5), no 12. Todas las preguntas de abajo son reales de
+  // evaluacion_marca.html (QUESTIONS) — PREGUNTAS_POOL es un diccionario
+  // único por key para no duplicar su definición entre ramas que reusan la
+  // misma pregunta (ej. marca_nombre aparece en "base" y en "constancia").
+  // ══════════════════════════════════════════════════════════════════════
+  // Red de preguntas v2 (pedido de Sebas vía Cleo, 19 dic — revisado con
+  // Nemotron y sin pasar borradores a Sebas): cada pregunta suma "sub" con su
+  // porqué o un ejemplo; máximo 5 opciones por pregunta, con salida tipo "no
+  // lo sé" donde aplica; marca_nombre abre cada rama (ver RAMAS más abajo).
+  // Los rangos de meta_inversion NO cambian al texto nuevo de la pizarra
+  // (propuesta sin ver el código) — instrucción explícita de Sebas: "si el
+  // código ya trae otros, quedan los del código".
+  var PREGUNTAS_POOL = {
+    ventas_redes: { key: "ventas_redes", label: "¿Tu marca ya vende por Instagram?", sub: "Así sabemos si hoy las ventas llegan solas, a veces o ya son algo constante.", tipo: "single", requerido: true, scored: true,
+      opciones: [
+        { l: "Todavía no", pts: 0, rama: "base" },
+        { l: "A veces, pero no todos los meses", pts: 7, rama: "constancia" },
+        { l: "Sí, todos los meses", pts: 15, rama: "crecimiento" }
+      ] },
+    marca_nombre: { key: "marca_nombre", label: "Nombre de la marca", sub: "Ej: 'Marianne66' — así las próximas preguntas hablan de tu marca por su nombre.", tipo: "texto", requerido: true, placeholder: "Escribe el nombre..." },
+    marca_tipo: { key: "marca_tipo", label: "¿Es una persona, un producto o un servicio?", sub: "Ej: si vendes cursos tuyos, eres 'persona'; si vendes algo físico, 'producto'.", tipo: "single", requerido: true,
+      opciones: [{ l: "Persona / marca personal" }, { l: "Producto" }, { l: "Servicio" }] },
+    cliente_quien: { key: "cliente_quien", label: "¿Quién te compra más?", sub: "No hace falta exactitud, solo quién compra más hoy.", tipo: "single", requerido: true,
+      opciones: [{ l: "Mujeres" }, { l: "Hombres" }, { l: "Familias" }, { l: "Empresas" }, { l: "No lo sé todavía" }] },
+    contenido_redes: { key: "contenido_redes", label: "¿En qué redes estás?", sub: "Marca todas las que ya usas, aunque publiques poco.", tipo: "multi", requerido: true,
+      opciones: [{ l: "Instagram" }, { l: "TikTok" }, { l: "Facebook" }, { l: "YouTube" }, { l: "WhatsApp Business" }] },
+    identidad: { key: "identidad", label: "¿Tu marca ya tiene logo, colores y forma de hablar definidos?", sub: "Eso ayuda a que te reconozcan de un vistazo entre muchas otras cuentas.", tipo: "single", requerido: true, scored: true,
+      opciones: [{ l: "Sí, todo definido", pts: 15 }, { l: "Logo y colores, pero no la forma de hablar", pts: 10 }, { l: "Algo tengo, pero falta definirlo", pts: 5 }, { l: "Todavía no tengo nada", pts: 0 }] },
+    marca_personalidad: { key: "marca_personalidad", label: "¿Qué personalidad tiene tu marca?", sub: "Ej: una marca 'Premium' no habla igual que una 'Divertida'.", tipo: "single", requerido: true,
+      opciones: [{ l: "Cercana" }, { l: "Experta" }, { l: "Divertida" }, { l: "Premium" }, { l: "No lo sé todavía" }] },
+    contenido_material: { key: "contenido_material", label: "¿Tienes fotos y videos propios para publicar?", sub: "Fotos y videos propios, no de internet.", tipo: "single", requerido: true, scored: true,
+      opciones: [{ l: "Sí, buena cantidad", pts: 15 }, { l: "Algunas, pero pocas", pts: 7 }, { l: "No tengo nada todavía", pts: 0 }] },
+    contenido_frecuencia: { key: "contenido_frecuencia", label: "¿Cada cuánto publicas?", sub: "Cuenta lo que de verdad publicaste el último mes, no el plan ideal.", tipo: "single", requerido: true, scored: true,
+      opciones: [{ l: "4 o más por semana", pts: 15 }, { l: "1 a 3 por semana", pts: 10 }, { l: "Casi nunca", pts: 5 }, { l: "No tengo cuenta", pts: 0 }] },
+    ventas_canal: { key: "ventas_canal", label: "¿Por dónde te llegan las ventas?", sub: "Elige hasta 2 · por dónde te escribe o compra la gente hoy.", tipo: "multi", requerido: true, maxSelect: 2,
+      opciones: [{ l: "Mensajes de Instagram" }, { l: "WhatsApp" }, { l: "Tienda online" }, { l: "Local físico" }, { l: "Recomendación" }] },
+    meta_90dias: { key: "meta_90dias", label: "¿Cuál es tu meta en los próximos 90 días?", sub: "Lo que más te gustaría lograr en los próximos 3 meses.", tipo: "single", requerido: true,
+      opciones: [{ l: "Que me conozcan" }, { l: "Primeros clientes" }, { l: "Vender más a quien ya me sigue" }, { l: "Lanzar algo nuevo" }, { l: "Ordenar mi marca" }] },
+    cliente_freno: { key: "cliente_freno", label: "¿Qué frena a tu cliente para comprarte?", sub: "Elige hasta 2 · lo que más escuchas cuando alguien duda en comprar.", tipo: "multi", requerido: true, maxSelect: 2,
+      opciones: [{ l: "Precio" }, { l: "No confía" }, { l: "No me conoce" }, { l: "No entiende el beneficio" }, { l: "Lo deja para después" }] },
+    ventas_capacidad: { key: "ventas_capacidad", label: "Si mañana te llega el doble de clientes, ¿podrías atenderlos?", sub: "Ej: si vendes servicios, piensa en citas o cupos; si vendes producto, en inventario.", tipo: "single", requerido: true, scored: true,
+      opciones: [{ l: "Sí, sin problema", pts: 15 }, { l: "Con algo de esfuerzo, sí", pts: 7 }, { l: "No, me desbordaría", pts: 0 }] },
+    meta_inversion: { key: "meta_inversion", label: "¿Cuánto podrías invertir al mes en tu marca?", sub: "Una cifra aproximada nos ayuda a armar un plan realista.", tipo: "single", requerido: true,
+      opciones: [{ v: "menos_500", l: "Menos de 500 mil" }, { v: "500_1.5", l: "500 mil a 1.5 millones" }, { v: "1.5_3", l: "1.5 a 3 millones" }, { v: "mas_3", l: "Más de 3 millones" }, { v: "en_llamada", l: "Prefiero verlo en la llamada" }] },
+    meta_cuando: { key: "meta_cuando", label: "¿Cuándo te gustaría empezar?", sub: "Útil para planear, no afecta el puntaje.", tipo: "single", requerido: true,
+      opciones: [{ v: "ya", l: "Ya mismo" }, { v: "este_mes", l: "Este mes" }, { v: "1_3m", l: "En 1 a 3 meses" }, { v: "explorando", l: "Todavía explorando" }] },
+    // Pedido de Sebas (19 dic, tras probar v2): solo se publica si siempre se
+    // saca el contacto — correo elegido como contacto. Va como ÚLTIMO nodo
+    // activo de cada rama (ver RAMAS) para que respuestaValida() bloquee
+    // Continuar/ver resultado sin un correo con formato válido, justo antes
+    // de que irAFinal() dispare enviarRespuestas().
+    correo: { key: "correo", label: "¿Cuál es tu correo?", sub: "Para enviarte tu diagnóstico y tu PDF — sin esto no podemos contactarte.", tipo: "texto", requerido: true, formato: "email", placeholder: "tucorreo@ejemplo.com" }
+  };
+
+  // ── VEGA: hexágono (sigilo real: "hexágono de circuito, seis nodos") —
+  // ahora SOLO el gate (1 nodo activo de 6, el resto decorativo como antes). ──
+  var hexAngulos = [90, 30, -30, -90, -150, 150];
+  var vega = construirConstelacion({
+    color: AGENTES.vega, hub: new THREE.Vector3(0, 0, -9), nombre: "VEGA", tema: "estrategia",
+    layoutFn: function (i) { var rad = hexAngulos[i] * Math.PI / 180, R = 2.3; return { x: Math.cos(rad) * R, y: Math.sin(rad) * R, z: 0 }; },
+    totalNodos: 6, activeIndices: [0],
+    preguntas: [PREGUNTAS_POOL.ventas_redes]
+  });
+
+  // ── LYRA/KROMA/SOL: se construyen sin nodos activos (forma completa,
+  // decorativa) — configurarRama() los activa según la rama elegida al
+  // responder el gate de VEGA. ──
+  var lyra = construirConstelacion({
+    color: AGENTES.lyra, hub: new THREE.Vector3(0, 0, -18), nombre: "LYRA", tema: "mensaje", id: "lyra",
+    layoutFn: function (i, n) {
+      var span = 3.4, f = n > 1 ? i / (n - 1) : 0;
+      return { x: (f - 0.5) * span * 2, y: Math.sin(f * Math.PI * 2) * 1.1, z: 0 };
+    },
+    totalNodos: 4, activeIndices: [], preguntas: []
+  });
+
+  var goldenAngle = 137.5 * Math.PI / 180;
+  var kroma = construirConstelacion({
+    color: AGENTES.kroma, hub: new THREE.Vector3(0, 0, -27), nombre: "KROMA", tema: "visual", id: "kroma",
+    layoutFn: function (i) {
+      var ang = i * goldenAngle, R = 0.55 + i * 0.36;
+      return { x: Math.cos(ang) * R, y: Math.sin(ang) * R, z: 0 };
+    },
+    totalNodos: 6, activeIndices: [], preguntas: []
+  });
+
+  var sol = construirConstelacion({
+    color: AGENTES.sol, hub: new THREE.Vector3(0, 0, -36), nombre: "SOL", tema: "comunidad", id: "sol",
+    layoutFn: function (i, total) {
+      var deg = i * (360 / total), rad = deg * Math.PI / 180;
+      var R = 1.7 + (i % 2) * 0.5;
+      return { x: Math.cos(rad) * R, y: Math.sin(rad) * R, z: 0 };
+    },
+    totalNodos: 12, activeIndices: [], preguntas: []
+  });
+
+  var CONSTELACIONES = [vega, lyra, kroma, sol];
+
+  // 3 ramas, cada una como pidió Sebas: "cada rama termina en uno de los 3
+  // perfiles". base = "todavía no vende" (qué ofrece / a quién / si
+  // publica); constancia = "vende a veces" (cada cuánto publica / de dónde
+  // le llegan clientes); crecimiento = "vende seguido" (metas / qué la
+  // frena). sol:null en "base" = esa rama NO visita la constelación SOL.
+  // v2 (19 dic): marca_nombre abre cada rama — se movió al primer nodo activo
+  // de LYRA en las 3 ramas (antes solo existía en base/constancia, a mitad de
+  // rama). En crecimiento no existía ninguna versión: Nemotron recomendó
+  // soltar meta_cuando (es solo contexto cronológico, no suma al puntaje ni
+  // al diagnóstico) para hacerle espacio y mantener 5 preguntas no-gate.
+  // correo (19 dic, tras probar v2): último nodo activo de la última
+  // constelación con nodos activos de cada rama — base no visita sol, así que
+  // va al final de kroma; constancia/crecimiento sí visitan sol, así que va
+  // al final de sol. Así siempre es la ÚLTIMA pregunta antes de irAFinal().
+  var RAMAS = {
+    base: {
+      lyra: { activeIndices: [0, 1, 2, 3], keys: ["marca_nombre", "marca_tipo", "cliente_quien", "contenido_redes"] },
+      kroma: { activeIndices: [0, 1], keys: ["identidad", "correo"] },
+      sol: null
+    },
+    constancia: {
+      lyra: { activeIndices: [0, 1], keys: ["marca_nombre", "marca_personalidad"] },
+      kroma: { activeIndices: [0], keys: ["contenido_material"] },
+      sol: { activeIndices: [0, 6, 7], keys: ["contenido_frecuencia", "ventas_canal", "correo"] }
+    },
+    crecimiento: {
+      lyra: { activeIndices: [0, 1], keys: ["marca_nombre", "meta_90dias"] },
+      kroma: { activeIndices: [0, 3], keys: ["cliente_freno", "ventas_capacidad"] },
+      sol: { activeIndices: [0, 1], keys: ["meta_inversion", "correo"] }
+    }
+  };
+
+  // Activa/reconfigura los nodos de UNA constelación (lyra/kroma/sol) para
+  // la rama elegida — reusa la geometría ya creada (geoGrande/geoChica, ver
+  // construirConstelacion) en vez de crear/destruir buffers nuevos cada vez
+  // que alguien reinicia el flujo o cambia de rama.
+  function configurarRama(con, activeIndices, preguntas) {
+    con.estrellas = [];
+    con.nodos.forEach(function (nodo, i) {
+      var at = activeIndices.indexOf(i);
+      var esActiva = at !== -1;
+      nodo.mesh.geometry = esActiva ? con.geoGrande : con.geoChica;
+      nodo.mat.opacity = esActiva ? 0.3 : 0.16;
+      nodo.glowMat.opacity = esActiva ? 0.12 : 0;
+      nodo.glow.scale.set(esActiva ? 1.1 : 0.6, esActiva ? 1.1 : 0.6, 1);
+      nodo.pregunta = esActiva ? preguntas[at] : null;
+      if (esActiva) con.estrellas.push(nodo);
+    });
+  }
+
+  var rutaEtapas = []; // constelaciones (lyra/kroma/sol) que SÍ visita la rama elegida, en orden
+  var ramaActual = null;
+  var TODAS_ESTRELLAS = []; // se reconstruye en activarRama() — total variable según la rama (7: 1 gate + 5 + correo, desde el 19 dic)
+
+  // Se llama justo al responder el gate de VEGA — decide la rama según
+  // respuestas.ventas_redes.rama y configura lyra/kroma/sol en consecuencia.
+  function activarRama(ramaKey) {
+    ramaActual = ramaKey;
+    var cfgRama = RAMAS[ramaKey] || RAMAS.base;
+    rutaEtapas = [];
+    [lyra, kroma, sol].forEach(function (con) {
+      var sub = cfgRama[con.cfg.id];
+      if (sub) {
+        configurarRama(con, sub.activeIndices, sub.keys.map(function (k) { return PREGUNTAS_POOL[k]; }));
+        rutaEtapas.push(con);
+      } else {
+        configurarRama(con, [], []);
+      }
+    });
+    TODAS_ESTRELLAS = [];
+    TODAS_ESTRELLAS.push({ con: vega, est: vega.estrellas[0] });
+    rutaEtapas.forEach(function (con) {
+      con.estrellas.forEach(function (est) { TODAS_ESTRELLAS.push({ con: con, est: est }); });
+    });
+  }
+
+  // Pedido de Sebas: el fondo debe "interactuar más" con cada pregunta y
+  // subir de intensidad, para que se sienta cada vez más cerca a medida que
+  // se avanza — progresoGlobal() da un 0..1 según cuántas de las preguntas
+  // reales de ESTA rama ya se mostraron (TODAS_ESTRELLAS.length varía según
+  // la rama, siempre 7: 1 gate + 5 + correo). etapaActual=0 es el gate (VEGA);
+  // etapaActual>=1 indexa rutaEtapas[etapaActual-1].
+  function progresoGlobal(etapaActual, idxActual) {
+    var antes = 0;
+    if (etapaActual >= 1) antes += vega.estrellas.length;
+    for (var e = 1; e < etapaActual; e++) antes += rutaEtapas[e - 1].estrellas.length;
+    var total = TODAS_ESTRELLAS.length;
+    return total > 0 ? (antes + idxActual + 1) / total : 0;
+  }
+
+  // ── ADN final como NUBE DENSA de partículas (pedido de Sebas tras ver la
+  // versión de 12 esferas grandes: "nada de 12 estrellas grandes con
+  // líneas... hecho de muchas bolitas pequeñitas, como las partículas del
+  // fondo"). adnGroup gira completo como una sola pieza. (El fragmento
+  // suelto que flotaba aparte se quitó a pedido de Sebas: "no le gusta".)
+  var adnGroup = new THREE.Group();
+  scene.add(adnGroup);
+  var dnaGlowTex = makeGlowTexture(0xffffff, 0xffffff);
+  var adnParticulas = null;
+
+  // Genera una doble hélice (o un pedacito de una) como UN SOLO THREE.Points
+  // — mucho más liviano que N meshes individuales y da el look de "muchas
+  // bolitas pequeñas" pedido. Los puntos se ordenan por altura (Y) antes de
+  // crear el BufferAttribute para poder "revelarlos" de abajo hacia arriba
+  // con geometry.setDrawRange() (confirmado con Nemotron: patrón válido,
+  // ojo con que el sort deje realmente los más bajos primero).
+  function construirHeliceParticulas(cfg) {
+    var posList = [], colList = [], alturas = [];
+    var colA = new THREE.Color(cfg.colorA), colB = new THREE.Color(cfg.colorB), colR = new THREE.Color(cfg.colorRung);
+    function agregar(x, y, z, c) { posList.push(x, y, z); colList.push(c.r, c.g, c.b); alturas.push(y); }
+    // Sebas, 2da vez: "no es de pequeñitas, sino de cantidad... se ve muy
+    // apagado". Primer intento subió el conteo a miles pero los puntos
+    // seguían sobre la curva matemática pura (grosor cero) — eso solo la
+    // afina/suaviza, no la "engorda" ni la hace lucir como nube, porque
+    // puntos vecinos a lo largo de una curva 1D no se superponen en el
+    // plano perpendicular. Nemotron: para que de verdad se vea como "hebras
+    // gruesas y brillantes" hace falta dispersión (jitter) perpendicular a
+    // la curva, en el marco local de cada punto (radial + tangencial), no
+    // un jitter ingenuo en X/Z fijos (que no acompaña la rotación del
+    // ángulo). grosorRadial/grosorTangencial/grosorVertical son opcionales
+    // (0 por defecto) para no romper otros usos de esta función.
+    var gR = cfg.grosorRadial || 0, gT = cfg.grosorTangencial || 0, gV = cfg.grosorVertical || 0;
+    for (var i = 0; i < cfg.countPorHebra; i++) {
+      var t = cfg.countPorHebra > 1 ? i / (cfg.countPorHebra - 1) : 0;
+      var angle = t * Math.PI * 2 * cfg.vueltas;
+      var y = (t - 0.5) * cfg.altura;
+      var radialX = Math.cos(angle), radialZ = Math.sin(angle);
+      var tangX = -Math.sin(angle), tangZ = Math.cos(angle);
+      var jR = (Math.random() - 0.5) * gR, jT = (Math.random() - 0.5) * gT, jY = (Math.random() - 0.5) * gV;
+      var baseX = radialX * cfg.radio, baseZ = radialZ * cfg.radio;
+      agregar(baseX + radialX * jR + tangX * jT, y + jY, baseZ + radialZ * jR + tangZ * jT, colA);
+      var jR2 = (Math.random() - 0.5) * gR, jT2 = (Math.random() - 0.5) * gT, jY2 = (Math.random() - 0.5) * gV;
+      var baseX2 = Math.cos(angle + Math.PI) * cfg.radio, baseZ2 = Math.sin(angle + Math.PI) * cfg.radio;
+      agregar(baseX2 + radialX * jR2 + tangX * jT2, y + jY2, baseZ2 + radialZ * jR2 + tangZ * jT2, colB);
+    }
+    for (var lvl = 0; lvl < cfg.peldanos; lvl++) {
+      var t2 = cfg.peldanos > 1 ? lvl / (cfg.peldanos - 1) : 0;
+      var angle2 = t2 * Math.PI * 2 * cfg.vueltas;
+      var y2 = (t2 - 0.5) * cfg.altura;
+      var ax = Math.cos(angle2) * cfg.radio, az = Math.sin(angle2) * cfg.radio;
+      var bx = Math.cos(angle2 + Math.PI) * cfg.radio, bz = Math.sin(angle2 + Math.PI) * cfg.radio;
+      for (var p = 1; p < cfg.bolitasPorPeldano; p++) {
+        var f = p / cfg.bolitasPorPeldano;
+        agregar(ax + (bx - ax) * f, y2, az + (bz - az) * f, colR);
+      }
+    }
+    var total = posList.length / 3;
+    var orden = [];
+    for (var k = 0; k < total; k++) orden.push(k);
+    orden.sort(function (a, b) { return alturas[a] - alturas[b]; });
+    var posArr = new Float32Array(total * 3), colArr = new Float32Array(total * 3);
+    orden.forEach(function (origIdx, nuevoIdx) {
+      posArr[nuevoIdx * 3] = posList[origIdx * 3];
+      posArr[nuevoIdx * 3 + 1] = posList[origIdx * 3 + 1];
+      posArr[nuevoIdx * 3 + 2] = posList[origIdx * 3 + 2];
+      colArr[nuevoIdx * 3] = colList[origIdx * 3];
+      colArr[nuevoIdx * 3 + 1] = colList[origIdx * 3 + 1];
+      colArr[nuevoIdx * 3 + 2] = colList[origIdx * 3 + 2];
+    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colArr, 3));
+    geo.setDrawRange(0, 0);
+    var mat = new THREE.PointsMaterial({
+      size: cfg.size, map: dnaGlowTex, vertexColors: true, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    var points = new THREE.Points(geo, mat);
+    return { points: points, geo: geo, mat: mat, total: total };
+  }
+
+  // ── pool fijo de "chispas" reusadas (Nemotron: evita crear/destruir
+  // geometría en cada click, que generaría presión sobre el GC) ──
+  var SPARK_POOL_SIZE = 4;
+  var sparkPool = [];
+  for (var sp = 0; sp < SPARK_POOL_SIZE; sp++) {
+    var spGeo = new THREE.SphereGeometry(0.05, 8, 8);
+    var spMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1 });
+    var spMesh = new THREE.Mesh(spGeo, spMat);
+    spMesh.visible = false;
+    scene.add(spMesh);
+    sparkPool.push({ mesh: spMesh, mat: spMat });
+  }
+  var sparkPoolIdx = 0;
+  function dispararChispa(grupo, fromLocal, toLocal, color) {
+    var s = sparkPool[sparkPoolIdx];
+    sparkPoolIdx = (sparkPoolIdx + 1) % SPARK_POOL_SIZE;
+    gsap.killTweensOf(s.mesh.position);
+    s.mat.color.setHex(color);
+    s.mat.opacity = 1;
+    s.mesh.visible = true;
+    // posición mundial = posición local de la estrella + la posición del grupo
+    s.mesh.position.set(grupo.position.x + fromLocal.x, grupo.position.y + fromLocal.y, grupo.position.z + fromLocal.z);
+    var targetX = grupo.position.x + toLocal.x, targetY = grupo.position.y + toLocal.y, targetZ = grupo.position.z + toLocal.z;
+    gsap.to(s.mesh.position, {
+      x: targetX, y: targetY, z: targetZ, duration: MOTION.spark.duration, ease: MOTION.spark.ease,
+      onComplete: function () { s.mesh.visible = false; }
+    });
+  }
+
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); }, false);
+  canvas.addEventListener("webglcontextrestored", function () { location.reload(); }, false);
+
+  var mouseTarget = { x: 0, y: 0 };
+  var mouse = { x: 0, y: 0 };
+  window.addEventListener("mousemove", function (e) {
+    mouseTarget.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseTarget.y = (e.clientY / window.innerHeight) * 2 - 1;
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  // MÁQUINA DE ESTADOS — noiz(-1) → vega(0) → lyra(1) → kroma(2) → sol(3) → ciro(4)
+  // ══════════════════════════════════════════════════════════════════════
+  var etapa = -1; // -1 noiz, 0..3 = índice en CONSTELACIONES, 4 = ciro/final
+  var starIdx = -1;
+
+  function activarEstrella(con, idx, estado) {
+    var est = con.estrellas[idx];
+    if (estado === "activa") {
+      gsap.killTweensOf([est.mat, est.glowMat, est.mesh.scale]);
+      gsap.to(est.mat, { opacity: 0.95, duration: MOTION.nodeIgnite.duration, ease: MOTION.nodeIgnite.ease });
+      gsap.to(est.glowMat, { opacity: 0.55, duration: MOTION.nodeIgnite.duration, ease: MOTION.nodeIgnite.ease });
+      gsap.to(est.mesh.scale, { x: 1.5, y: 1.5, z: 1.5, duration: MOTION.nodePulse.duration, yoyo: true, repeat: -1, ease: MOTION.nodePulse.ease });
+    } else {
+      gsap.killTweensOf([est.mat, est.glowMat, est.mesh.scale]);
+      est.mesh.scale.set(1, 1, 1);
+      gsap.to(est.mat, { opacity: 0.75, duration: MOTION.nodeIgnite.duration * 0.8 });
+      gsap.to(est.glowMat, { opacity: 0.38, duration: MOTION.nodeIgnite.duration * 0.8 });
+    }
+  }
+
+  function pulsarHub(con) {
+    gsap.killTweensOf(con.pulso.scale);
+    gsap.to(con.pulsoMat, { opacity: Math.min(0.9, 0.3 + starIdx * 0.1), duration: MOTION.centerPulse.duration });
+    gsap.fromTo(con.pulso.scale, { x: 1, y: 1, z: 1 }, { x: 1.7, y: 1.7, z: 1.7, duration: MOTION.centerPulse.duration, yoyo: true, repeat: 1, ease: MOTION.centerPulse.ease });
+  }
+
+  // ── respuestas reales (pedido de Sebas: "ya lo pueden montar con las
+  // preguntas para responder") — una entrada por key de pregunta:
+  // texto → { valor, label }; single → { valor, label, pts }; multi →
+  // { valores:[...], labels:[...] }. Se envían a Formspree en irAFinal().
+  var respuestas = {};
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/mdeenypj";
+
+  // Regex simple de email (pedido de Sebas: correo obligatorio como contacto,
+  // sin correo válido no se avanza ni se ve el resultado) — [^\s@]+ después
+  // del punto sí acepta subdominios/TLD compuestos (ej. "co.uk"), el punto
+  // mismo no está excluido de esa clase de caracteres.
+  var REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function respuestaValida(pregunta) {
+    if (pregunta.requerido === false) return true;
+    var r = respuestas[pregunta.key];
+    if (pregunta.tipo === "texto") {
+      if (!(r && r.valor && r.valor.trim().length > 0)) return false;
+      if (pregunta.formato === "email") return REGEX_EMAIL.test(r.valor.trim());
+      return true;
+    }
+    if (pregunta.tipo === "multi") return !!(r && r.valores && r.valores.length > 0);
+    return !!(r && r.valor !== undefined && r.valor !== null);
+  }
+
+  function actualizarBotonContinuar(pregunta) {
+    btnAccion.disabled = !respuestaValida(pregunta);
+  }
+
+  // Construye la UI de opciones (texto / única / múltiple) dentro de
+  // #panelOpciones para la pregunta activa — tipo/opciones vienen exactos de
+  // evaluacion_marca.html (QUESTIONS), nada inventado acá.
+  function renderOpciones(pregunta) {
+    panelOpciones.innerHTML = "";
+    if (pregunta.tipo === "texto") {
+      var input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = pregunta.placeholder || "Escribe tu respuesta...";
+      var prev = respuestas[pregunta.key];
+      input.value = (prev && prev.valor) || "";
+      input.addEventListener("input", function () {
+        respuestas[pregunta.key] = { valor: input.value, label: input.value };
+        actualizarBotonContinuar(pregunta);
+      });
+      panelOpciones.appendChild(input);
+    } else {
+      var seleccionadas = (respuestas[pregunta.key] && respuestas[pregunta.key].valores) || [];
+      var valorActual = respuestas[pregunta.key] && respuestas[pregunta.key].valor;
+      pregunta.opciones.forEach(function (op) {
+        var v = op.v || op.l;
+        var pill = document.createElement("div");
+        pill.className = "opt";
+        if (pregunta.tipo === "multi" ? seleccionadas.indexOf(v) !== -1 : valorActual === v) pill.classList.add("selected");
+        pill.textContent = op.l;
+        pill.addEventListener("click", function () {
+          if (pregunta.tipo === "multi") {
+            var idx = seleccionadas.indexOf(v);
+            if (idx === -1) {
+              // Árbol de ramas (ventas_canal, cliente_freno): algunas
+              // preguntas multi reales traen maxSelect — ignorar el click si
+              // ya se llegó al tope, en vez de permitir seleccionar de más.
+              if (pregunta.maxSelect && seleccionadas.length >= pregunta.maxSelect) return;
+              seleccionadas.push(v);
+            } else {
+              seleccionadas.splice(idx, 1);
+            }
+            pill.classList.toggle("selected");
+            var labels = pregunta.opciones.filter(function (o) { return seleccionadas.indexOf(o.v || o.l) !== -1; }).map(function (o) { return o.l; });
+            respuestas[pregunta.key] = { valores: seleccionadas.slice(), labels: labels };
+          } else {
+            Array.prototype.forEach.call(panelOpciones.querySelectorAll(".opt"), function (el) { el.classList.remove("selected"); });
+            pill.classList.add("selected");
+            // op.rama: solo la trae el gate de VEGA (ventas_redes) — decide
+            // qué rama del árbol sigue el usuario (ver activarRama()).
+            respuestas[pregunta.key] = { valor: v, label: op.l, pts: op.pts, rama: op.rama };
+          }
+          actualizarBotonContinuar(pregunta);
+        });
+        panelOpciones.appendChild(pill);
+      });
+    }
+    actualizarBotonContinuar(pregunta);
+  }
+
+  // ── puntuación del perfil (pedido aparte de Sebas: "la puntuación ya la
+  // vamos a hacer... y acorde a lo que necesita el perfil según nuestro ADN")
+  // — adaptación de computeScore()/tierFor() de evaluacion_marca.html. Desde
+  // el árbol de ramas, cada persona responde un subconjunto DISTINTO de
+  // preguntas con puntaje según la rama (el gate ventas_redes siempre +
+  // 1 pregunta scored propia de la rama) — por eso computeScore() ya no usa
+  // una lista fija de keys: recorre `respuestas` y, para cada key
+  // efectivamente respondida, consulta PREGUNTAS_POOL para saber si esa
+  // pregunta es scored y cuál es su puntaje máximo posible, sumando total/max
+  // dinámicamente. REGLA DURA, repetida por Sebas en este mismo pedido: el
+  // resultado NUNCA muestra precio — ninguno de los 3 textos de abajo lo
+  // menciona.
+  function computeScore() {
+    var total = 0, max = 0;
+    Object.keys(respuestas).forEach(function (k) {
+      var pregunta = PREGUNTAS_POOL[k];
+      if (!pregunta || !pregunta.scored) return;
+      var r = respuestas[k];
+      if (typeof r.pts === "number") total += r.pts;
+      var maxPregunta = 0;
+      pregunta.opciones.forEach(function (op) { if (typeof op.pts === "number" && op.pts > maxPregunta) maxPregunta = op.pts; });
+      max += maxPregunta;
+    });
+    // Nemotron: redondear antes de comparar contra los cortes de franja (65/30)
+    // evita falsos negativos por precisión de punto flotante en el borde.
+    var pct = max > 0 ? Math.round((total / max) * 1000) / 10 : 0;
+    return { total: total, max: max, pct: pct };
+  }
+
+  // 3 franjas, cada una con su propio PDF (pdfKey) — alineadas con el ADN de
+  // PP (paleta, pilares de contenido): "arranque" (identidad por definir),
+  // "construccion" (ya tiene base, falta consistencia) y "solida" (base
+  // sólida, lista para un sistema de conversión). Ninguna menciona precio.
+  function tierFor(pct) {
+    if (pct >= 65) {
+      return { key: "solida", pdfKey: "pdf_solida", titulo: "Marca con base sólida",
+        texto: "Tu identidad y tu contenido ya tienen una base real — el siguiente paso es un sistema que convierta esa consistencia en resultados medibles." };
+    }
+    if (pct >= 30) {
+      return { key: "construccion", pdfKey: "pdf_construccion", titulo: "Marca en construcción",
+        texto: "Ya tienes piezas importantes definidas, pero falta consistencia para que tu marca se sienta completa — ahí es donde más se nota la diferencia." };
+    }
+    return { key: "arranque", pdfKey: "pdf_arranque", titulo: "Arranque de marca",
+      texto: "Tu marca todavía no tiene su identidad definida — es el mejor momento para construirla bien desde la base, antes de invertir en contenido." };
+  }
+
+  var resultadoPerfil = null; // se calcula en irAFinal(), lo usa #btnReclamarPdf
+  // 3 PDFs reales generados con reportlab (A4, paleta PP, Bebas Neue +
+  // Montserrat, sin precio) — ver clientes/prospecting_people/Web/assets/pdfs/.
+  var PDF_FILES = {
+    pdf_arranque: "assets/pdfs/arranque.pdf",
+    pdf_construccion: "assets/pdfs/construccion.pdf",
+    pdf_solida: "assets/pdfs/solida.pdf"
+  };
+
+  // Envío best-effort a Formspree (mismo endpoint real de
+  // evaluacion_marca.html) — si falla el fetch no bloquea la animación del
+  // ADN final, es un guardado "en paralelo", no un paso bloqueante.
+  function enviarRespuestas() {
+    var payload = {
+      origen: "prueba_constelacion_preview", version_cuestionario: "v4-arbol-ramas", rama: ramaActual,
+      timestamp: new Date().toISOString(), _subject: "Preview constelación PP — árbol de ramas (" + ramaActual + ")"
+    };
+    Object.keys(respuestas).forEach(function (k) {
+      var r = respuestas[k];
+      payload[k] = r.labels ? r.labels.join(", ") : (r.label !== undefined ? r.label : r.valor);
+    });
+    fetch(FORMSPREE_ENDPOINT, {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(function (err) { console.error("Error enviando respuestas a Formspree:", err); /* best-effort; el fallo no bloquea la animación */ });
+  }
+
+  function mostrarPregunta(con, idx, nombreAgente, tema) {
+    var est = con.estrellas[idx];
+    document.documentElement.style.setProperty("--acc", "#" + con.cfg.color.toString(16).padStart(6, "0"));
+    // Pedido de Sebas: "el fondo negro debería interactuar más con cada
+    // pregunta y subir la intensidad... que se sienta más cerca" — subimos
+    // la niebla y el vignette morado de intensidadOverlay progresivamente.
+    var progreso = progresoGlobal(etapa, idx);
+    // Sebas, 2da vez: "jugar más con el fondo durante las preguntas para que
+    // también genere tensión al momento de ir respondiendo" — antes el
+    // vignette/niebla subían en línea recta (ease:"none"), sin reacción al
+    // click en sí. Con "back.out" hay un pequeño rebote/overshoot en cada
+    // pregunta (sube un poco más del objetivo y se asienta), dando una
+    // sensación de "golpe"/reacción en vez de solo una rampa continua.
+    // Nemotron advirtió el riesgo de que overwrite:"auto" interrumpa el
+    // rebote a mitad de camino en clicks muy rápidos — es un corte visual
+    // menor, no un bug funcional, y se verificó sin errores en Playwright.
+    gsap.to(intensidadOverlay, { opacity: progreso * 0.65, duration: MOTION.camMove.duration * 1.2, ease: "back.out(1.4)", overwrite: "auto" });
+    gsap.to(scene.fog, { density: 0.045 + progreso * 0.07, duration: MOTION.camMove.duration * 1.2, ease: "back.out(1.4)", overwrite: "auto" });
+    // Nemotron: para "intensidad" de un ambiente, subir audio.volume funciona
+    // mejor que Web Audio API/filtros (un lowpass alejaría el sonido, lo
+    // opuesto de "más cerca"). Sebas, 2da vez: "que empiece desde la primera
+    // pregunta a generar atención y vaya aumentando" — la curva progreso^2
+    // se quedaba casi plana hasta el final (al cuadrado, el aumento real
+    // recién se nota cerca de progreso=1). Nemotron: pasar a lineal para que
+    // suba en pasos perceptibles pregunta a pregunta desde el principio.
+    if (audioTension) audioTension.volume = Math.min(1, 0.3 + progreso * 0.7);
+    // Bandera de prueba (Playwright): marca cuándo la pregunta actual terminó
+    // de renderizarse de verdad — leer solo el opacity CSS por fuera era
+    // frágil (GSAP anima opacity por frame, no por la transición CSS) y
+    // causaba falsos "ya está lista" a mitad del fade. No afecta producción.
+    window.__preguntaLista = false;
+    gsap.killTweensOf(panelPregunta);
+    gsap.to(panelPregunta, {
+      opacity: 0, duration: MOTION.panelFade.duration, onComplete: function () {
+        panelEyebrow.textContent = nombreAgente + " · " + tema + " · " + (idx + 1) + "/" + con.estrellas.length;
+        panelPreguntaTexto.textContent = est.pregunta.label;
+        panelSub.textContent = est.pregunta.sub || "";
+        renderOpciones(est.pregunta);
+        panelPregunta.classList.add("show");
+        window.__preguntaLista = est.pregunta.key;
+        // BUG real encontrado (reportado por Sebas: "no aparece ninguna
+        // pregunta"): GSAP deja opacity:0 como estilo EN LÍNEA tras el fade de
+        // salida; un estilo en línea siempre gana sobre la regla CSS de la
+        // clase ".show" (opacity:1), así que agregar la clase nunca bastaba
+        // para que volviera a verse — había que volver a animar la opacidad
+        // explícitamente de vuelta a 1 con GSAP, no dejárselo a la clase sola.
+        gsap.to(panelPregunta, { opacity: 1, duration: MOTION.panelFade.duration, ease: MOTION.panelFade.ease });
+      }
+    });
+    tagTxt.textContent = nombreAgente;
+    tagTxt.style.color = "#" + con.cfg.color.toString(16).padStart(6, "0");
+    progresoTxt.textContent = "Constelación " + nombreAgente + " — pregunta " + (idx + 1) + " de " + con.estrellas.length;
+  }
+
+  // Zoom de cámara hacia UNA estrella puntual (pedido de Sebas: "la cámara
+  // hace zoom hacia cada pregunta nueva") — más cerrado que el viaje grande
+  // entre constelaciones, se dispara en cada estrella, incluida la primera.
+  // Nemotron: reusar camBase/camLook con killTweensOf() antes de cada tween
+  // nuevo evita que clicks rápidos dejen la cámara en una posición fantasma.
+  function enfocarEstrella(con, idx) {
+    var est = con.estrellas[idx];
+    var hub = con.cfg.hub;
+    var wx = hub.x + est.mesh.position.x, wy = hub.y + est.mesh.position.y, wz = hub.z + est.mesh.position.z;
+    gsap.killTweensOf(camLook);
+    // Pedido de Sebas: "con cada pregunta se sienta que está más cerca" —
+    // progreso 0..1 acerca el offset de cámara (de +3.1 a +2.0) además de
+    // subir fog/overlay en mostrarPregunta(). overwrite:"auto" (recomendado
+    // por Nemotron) evita que clicks rápidos acumulen tweens contradictorios.
+    var progreso = progresoGlobal(etapa, idx);
+    var zOffset = 3.1 - progreso * 1.1;
+    // Pedido de Sebas: "que las cámaras roten más y sea mucho más
+    // interactivo" — en vez de un gsap.to en línea recta sobre camBase, se
+    // usa el arco Bezier (moverCamaraEnArco) con un lateral moderado, ya que
+    // esto se dispara en cada una de las 12 preguntas (no debe ser excesivo).
+    moverCamaraEnArco({ x: wx * 0.5, y: wy * 0.5 + 0.25, z: hub.z + zOffset }, MOTION.starZoom.duration, MOTION.starZoom.ease, 0.55, 0.3);
+    gsap.to(camLook, { x: wx, y: wy, z: wz, duration: MOTION.starZoom.duration, ease: MOTION.starZoom.ease, overwrite: "auto" });
+  }
+
+  function responderEstrella() {
+    if (etapa === 0) {
+      // VEGA es el único "gate": al responderlo se decide la rama completa
+      // (base/constancia/crecimiento) antes de seguir viajando.
+      activarEstrella(vega, 0, "lista");
+      var ramaElegida = (respuestas.ventas_redes && respuestas.ventas_redes.rama) || "base";
+      activarRama(ramaElegida);
+      panelPregunta.classList.remove("show");
+      gsap.killTweensOf(panelPregunta);
+      gsap.to(panelPregunta, { opacity: 0, duration: MOTION.panelFade.duration, ease: MOTION.panelFade.ease });
+      if (rutaEtapas.length > 0) {
+        irAConstelacion(1);
+      } else {
+        irAFinal();
+      }
+      return;
+    }
+    if (etapa < 1 || etapa > rutaEtapas.length) return;
+    var con = rutaEtapas[etapa - 1];
+    activarEstrella(con, starIdx, "lista");
+    if (starIdx < con.estrellas.length - 1) {
+      gsap.to(con.aristas[starIdx], { opacity: 0.85, duration: MOTION.nodeIgnite.duration });
+      dispararChispa(con.grupo, con.estrellas[starIdx].mesh.position, con.estrellas[starIdx + 1].mesh.position, con.cfg.color);
+      starIdx++;
+      pulsarHub(con);
+      activarEstrella(con, starIdx, "activa");
+      mostrarPregunta(con, starIdx, con.cfg.nombre, con.cfg.tema);
+      enfocarEstrella(con, starIdx);
+    } else {
+      // constelación completa — viaja a la siguiente de la rama (o al final)
+      pulsarHub(con);
+      panelPregunta.classList.remove("show");
+      gsap.killTweensOf(panelPregunta);
+      gsap.to(panelPregunta, { opacity: 0, duration: MOTION.panelFade.duration, ease: MOTION.panelFade.ease });
+      if (etapa < rutaEtapas.length) {
+        irAConstelacion(etapa + 1);
+      } else {
+        irAFinal();
+      }
+    }
+  }
+
+  function irAVega() {
+    etapa = 0; starIdx = -1;
+    var con = vega;
+    var hub = con.cfg.hub;
+    gsap.killTweensOf(camLook);
+    moverCamaraEnArco({ x: hub.x, y: hub.y, z: hub.z + 5.5 }, MOTION.camMove.duration, MOTION.camMove.ease, 1.3, 0.55);
+    gsap.to(camLook, {
+      x: hub.x, y: hub.y, z: hub.z, duration: MOTION.camMove.duration, ease: MOTION.camMove.ease,
+      onComplete: function () {
+        starIdx = 0;
+        activarEstrella(con, 0, "activa");
+        mostrarPregunta(con, 0, con.cfg.nombre, con.cfg.tema);
+        enfocarEstrella(con, 0);
+      }
+    });
+  }
+
+  function irAConstelacion(idx) {
+    etapa = idx; starIdx = -1;
+    var con = rutaEtapas[idx - 1];
+    var hub = con.cfg.hub;
+    gsap.killTweensOf(camLook);
+    // Viaje entre constelaciones (más grande que el zoom por pregunta) — el
+    // lateral del arco es mayor acá para que se note más el "orbiteo".
+    moverCamaraEnArco({ x: hub.x, y: hub.y, z: hub.z + 5.5 }, MOTION.camMove.duration, MOTION.camMove.ease, 1.3, 0.55);
+    gsap.to(camLook, {
+      x: hub.x, y: hub.y, z: hub.z, duration: MOTION.camMove.duration, ease: MOTION.camMove.ease,
+      onComplete: function () {
+        starIdx = 0;
+        activarEstrella(con, 0, "activa");
+        mostrarPregunta(con, 0, con.cfg.nombre, con.cfg.tema);
+        enfocarEstrella(con, 0);
+      }
+    });
+  }
+
+  function irAFinal() {
+    etapa = rutaEtapas.length + 1;
+    enviarRespuestas();
+    // Puntuación del perfil (pedido aparte de Sebas: "la puntuación ya la
+    // vamos a hacer... acorde a lo que necesita el perfil según nuestro
+    // ADN") — se calcula acá, antes de que aparezca el cartel final, y
+    // decide qué PDF real conecta "Reclamar PDF". REGLA DURA: el texto que
+    // se muestra NUNCA menciona precio.
+    var score = computeScore();
+    resultadoPerfil = tierFor(score.pct);
+    panelFinalDiagnostico.textContent = resultadoPerfil.titulo + " — " + resultadoPerfil.texto;
+    btnReclamarPdf.href = PDF_FILES[resultadoPerfil.pdfKey];
+    tagTxt.textContent = "CIRO"; tagTxt.style.color = "#" + COLORS.ciro.toString(16).padStart(6, "0");
+    progresoTxt.textContent = "El ADN de tu marca se está formando";
+    gsap.killTweensOf(cargandoTxt);
+    gsap.to(cargandoTxt, { opacity: 1, duration: MOTION.camMove.duration, ease: MOTION.camMove.ease });
+    gsap.killTweensOf(camBase);
+    gsap.killTweensOf(camLook);
+    // El arco Bezier (moverCamaraEnArco) anima camBase "a mano" en su propio
+    // onUpdate, no con un tween de GSAP sobre camBase — si queda uno corriendo
+    // acá pelearía cada frame con el gsap.to(camBase,...) de abajo.
+    if (_camArcoTween) { _camArcoTween.kill(); _camArcoTween = null; }
+    // La cámara mira un poco a la derecha de origen (sin moverse de sitio):
+    // así el ADN (que sigue centrado en el origen) queda del lado IZQUIERDO
+    // de la pantalla, libre, y el cartel (ahora angosto y pegado a la
+    // derecha) ya no lo tapa — pedido de Sebas: "el cartel va a un lado y
+    // el ADN en el espacio libre, sin taparse".
+    var DUR = MOTION.camMove.duration * 1.3;
+    gsap.to(camBase, { x: 0, y: 0, z: 9, duration: DUR, ease: MOTION.camMove.ease });
+    gsap.to(camLook, { x: 1.8, y: 0, z: 0, duration: DUR, ease: MOTION.camMove.ease });
+
+    // El rombo se desintegra y de ahí nace el ADN, pero pedido de Sebas tras
+    // ver la versión de 12 esferas grandes con líneas: "nada de 12 estrellas
+    // grandes... hecho de muchas bolitas pequeñitas, como las partículas del
+    // fondo". Las 12 estrellas ya cumplieron su función (una por pregunta) —
+    // ahora solo se apagan; la figura del ADN es una nube de partículas
+    // aparte, generada de una vez (no 1 a 1 con las preguntas).
+    adnGroup.rotation.set(0, 0, 0);
+    TODAS_ESTRELLAS.forEach(function (item) {
+      var est = item.est;
+      gsap.killTweensOf([est.mat, est.glowMat]);
+      gsap.to([est.mat, est.glowMat], { opacity: 0, duration: MOTION.camMove.duration });
+    });
+    CONSTELACIONES.forEach(function (con) {
+      gsap.to(con.aristas, { opacity: 0, duration: MOTION.camMove.duration });
+      gsap.to(con.pulsoMat, { opacity: 0, duration: MOTION.camMove.duration });
+      con.nodos.forEach(function (nodo) {
+        if (!nodo.pregunta) gsap.to([nodo.mat, nodo.glowMat], { opacity: 0, duration: MOTION.camMove.duration });
+      });
+    });
+
+    // ADN principal: nube densa centrada en el origen, con su curva y
+    // peldaños, "que vaya subiendo" (revelado de abajo hacia arriba vía
+    // setDrawRange, en vez de animar cada partícula una por una). Sebas, 3ra
+    // vez: con jitter ya aplicado seguía viéndose "suelta, dispersa y
+    // apagada, casi se pierde en el fondo negro" — Nemotron: con
+    // depthWrite:false + AdditiveBlending sobre negro, lo que más pesa para
+    // visibilidad es la OPACIDAD (subir size/jitter sin subir opacity casi
+    // no se nota); el conteo (3960) ya es suficiente, el problema era de
+    // render, no de densidad. Se sube opacity fuerte (0.62→0.92), size un
+    // poco (0.065→0.085) y se baja apenas el jitter radial (0.4→0.35) para
+    // que las hebras no se "disuelvan" en un círculo borroso al ser más
+    // grandes y opacas.
+    if (adnParticulas) { adnGroup.remove(adnParticulas.points); adnParticulas.geo.dispose(); adnParticulas.mat.dispose(); }
+    adnParticulas = construirHeliceParticulas({
+      countPorHebra: 1800, vueltas: 2.4, radio: 1.6, altura: 7.2,
+      peldanos: 40, bolitasPorPeldano: 10, size: 0.085,
+      grosorRadial: 0.35, grosorTangencial: 0.26, grosorVertical: 0.13,
+      colorA: COLORS.red, colorB: 0xffffff, colorRung: 0xffffff
+    });
+    adnGroup.add(adnParticulas.points);
+    gsap.to(adnParticulas.mat, { opacity: 0.92, duration: DUR, ease: MOTION.camMove.ease });
+    var revelarADN = { n: 0 };
+    gsap.to(revelarADN, {
+      n: adnParticulas.total, duration: DUR, ease: "power1.out",
+      onUpdate: function () { adnParticulas.geo.setDrawRange(0, Math.floor(revelarADN.n)); }
+    });
+
+    // El rombo (núcleo + halo + capa) SE DESINTEGRA — pedido explícito de
+    // Sebas: "el rombo... se pierde y se desintegra, y de esos puntos nace
+    // el ADN... nada de cartel ni de difuminar el fondo". Se encoge y se
+    // desvanece mientras la nube de partículas del ADN se arma sin nada
+    // tapándola; el cartel con el CTA real solo aparece cuando esto termina.
+    // Nemotron: con varios tweens iguales en paralelo, más robusto agruparlos
+    // en una sola timeline con un único onComplete que disparar el cambio de
+    // UI, que depender del onComplete de uno cualquiera de ellos por azar.
+    var tlDesintegrar = gsap.timeline({
+      onComplete: function () {
+        gsap.to(cargandoTxt, { opacity: 0, duration: MOTION.panelFade.duration, ease: MOTION.panelFade.ease });
+        panelFinal.classList.add("show");
+      }
+    });
+    tlDesintegrar.to([nucleoMat, nucleoHaloMat, capaMat], { opacity: 0, duration: DUR, ease: MOTION.camMove.ease }, 0);
+    tlDesintegrar.to(nucleo.scale, { x: 0.05, y: 0.05, z: 0.05, duration: DUR, ease: MOTION.camMove.ease }, 0);
+    tlDesintegrar.to(nucleoHalo.scale, { x: 0.05, y: 0.05, z: 0.05, duration: DUR, ease: MOTION.camMove.ease }, 0);
+    tlDesintegrar.to(capa.scale, { x: 0.05, y: 0.05, z: 0.05, duration: DUR, ease: MOTION.camMove.ease }, 0);
+    // el halo de luz ambiental (glow/glowMat, la mancha grande rosa/morada)
+    // acompaña siempre al núcleo — si el núcleo se desintegra y esto se
+    // queda prendido, tapa el ADN y el fondo deja de verse oscuro (pedido de
+    // Sebas: "fondo bien oscuro para que contraste"). Se desvanece junto con
+    // el resto del rombo.
+    tlDesintegrar.to(glowMat, { opacity: 0, duration: DUR, ease: MOTION.camMove.ease }, 0);
+    tlDesintegrar.to(glow.scale, { x: 1, y: 1, duration: DUR, ease: MOTION.camMove.ease }, 0);
+  }
+
+  function reiniciar() {
+    panelFinal.classList.remove("show");
+    panelPregunta.classList.remove("show");
+    gsap.killTweensOf(panelPregunta);
+    panelPregunta.style.opacity = "0";
+    panelNoiz.classList.add("show");
+    etapa = -1; starIdx = -1;
+    respuestas = {};
+    panelOpciones.innerHTML = "";
+    resultadoPerfil = null;
+    panelFinalDiagnostico.textContent = "";
+    btnReclamarPdf.href = "#";
+    // Blindaje encontrado al probar un segundo ciclo con Playwright (no es
+    // explotable con un click real: #panelPregunta tiene pointer-events:none
+    // mientras no tiene .show, así que un mouse/touch real no puede tocar un
+    // botón "habilitado" dentro de un panel oculto) — pero un .click()
+    // programático sí puede, y dejar btnAccion.disabled y __preguntaLista con
+    // el valor de la pregunta anterior podía disparar responderEstrella()
+    // con starIdx todavía en -1 (recién reiniciado). Se resetean ambos acá.
+    btnAccion.disabled = true;
+    window.__preguntaLista = false;
+    // Reset del árbol de ramas: hay que anular nodo.pregunta de LYRA/KROMA/SOL
+    // ANTES del forEach genérico de abajo (ese loop decide dim vs. activo
+    // leyendo nodo.pregunta).
+    [lyra, kroma, sol].forEach(function (con) { configurarRama(con, [], []); });
+    rutaEtapas = [];
+    ramaActual = null;
+    TODAS_ESTRELLAS = []; // Nemotron: quedaba con el conteo de la rama anterior hasta el próximo activarRama()
+    CONSTELACIONES.forEach(function (con) {
+      gsap.killTweensOf([con.grupo.position, con.grupo.scale, con.pulso.scale]);
+      con.grupo.position.copy(con.cfg.hub);
+      con.grupo.scale.set(1, 1, 1);
+      con.pulsoMat.opacity = 0.3;
+      con.nodos.forEach(function (nodo) {
+        gsap.killTweensOf([nodo.mat, nodo.glowMat, nodo.mesh.scale, nodo.mesh.position, nodo.glow.position]);
+        nodo.mesh.scale.set(1, 1, 1);
+        nodo.glow.scale.set(nodo.pregunta ? 1.1 : 0.6, nodo.pregunta ? 1.1 : 0.6, 1);
+        nodo.mesh.position.set(nodo.origPos.x, nodo.origPos.y, nodo.origPos.z);
+        nodo.glow.position.copy(nodo.mesh.position);
+        if (nodo.pregunta) { nodo.mat.opacity = 0.3; nodo.glowMat.opacity = 0.12; }
+        else { nodo.mat.opacity = 0.16; nodo.glowMat.opacity = 0; }
+      });
+      con.aristas.forEach(function (m) { m.opacity = 0.14; });
+    });
+    gsap.killTweensOf([nucleoMat, nucleoHaloMat, capaMat, nucleo.scale, nucleoHalo.scale, capa.scale, glowMat, glow.scale]);
+    nucleo.scale.set(1, 1, 1); nucleoHalo.scale.set(1, 1, 1); capa.scale.set(1, 1, 1);
+    nucleoMat.opacity = 0.9; nucleoHaloMat.opacity = 0.5; capaMat.opacity = 0.55;
+    glow.scale.set(7, 7, 1); glowMat.opacity = 0.55;
+    if (adnParticulas) { adnGroup.remove(adnParticulas.points); adnParticulas.geo.dispose(); adnParticulas.mat.dispose(); adnParticulas = null; }
+    adnGroup.rotation.set(0, 0, 0);
+    noizOverlay.style.opacity = "0.9";
+    // Reset del vignette/niebla de intensidad progresiva (pedido de Sebas:
+    // "el fondo interactúa con cada pregunta, cada vez más presión") para
+    // que un segundo recorrido vuelva a empezar desde cero, no desde el
+    // punto de intensidad donde quedó el recorrido anterior.
+    gsap.killTweensOf(intensidadOverlay);
+    gsap.killTweensOf(scene.fog);
+    intensidadOverlay.style.opacity = "0";
+    scene.fog.density = 0.045;
+    if (audioTension) { audioTension.pause(); audioTension.currentTime = 0; audioTension.volume = 0.3; }
+    gsap.killTweensOf(cargandoTxt);
+    cargandoTxt.style.opacity = "0";
+    if (_camArcoTween) { _camArcoTween.kill(); _camArcoTween = null; }
+    gsap.to(camBase, { x: 0, y: 0, z: 9, duration: MOTION.camMove.duration, ease: MOTION.camMove.ease });
+    gsap.to(camLook, {
+      x: 0, y: 0, z: 0, duration: MOTION.camMove.duration, ease: MOTION.camMove.ease,
+      onComplete: function () {
+        tagTxt.textContent = "Entrando al universo"; tagTxt.style.color = "";
+        progresoTxt.textContent = "";
+      }
+    });
+  }
+
+  // El botón "Responder y continuar" ahora vive DENTRO de #panelPregunta (pedido
+  // de Sebas: "el botón queda pegado a la pregunta") — su visibilidad/click ya
+  // queda resuelta por la clase "show" del panel, igual que #btnVolver con
+  // #panelFinal; no hace falta togglearlo a mano aquí.
+  btnEntrarNoiz.addEventListener("click", function () {
+    panelNoiz.classList.remove("show");
+    // NOIZ se ve SOLO al principio (pedido de Sebas) — se apaga apenas se entra.
+    gsap.to(noizOverlay, { opacity: 0, duration: MOTION.camMove.duration, ease: MOTION.camMove.ease });
+    irAVega();
+    // El click en "Entrar" es el gesto de usuario que habilita el autoplay
+    // de audio en el navegador — no se puede arrancar la música antes.
+    if (audioTension) {
+      audioTension.currentTime = 0;
+      audioTension.volume = 0.3;
+      audioTension.play().catch(function () { /* algún navegador lo bloquea igual; no es crítico */ });
+    }
+  });
+  btnAccion.addEventListener("click", function () {
+    if (etapa >= 0 && etapa <= rutaEtapas.length) {
+      // Nemotron: no confiar solo en el atributo disabled del botón (un
+      // .click() forzado desde consola lo saltaría) — se revalida la
+      // pregunta activa acá también, barata de calcular.
+      var conActual = etapa === 0 ? vega : rutaEtapas[etapa - 1];
+      var preguntaActual = conActual.estrellas[starIdx] && conActual.estrellas[starIdx].pregunta;
+      if (preguntaActual && !respuestaValida(preguntaActual)) return;
+      responderEstrella();
+    }
+  });
+  btnVolver.addEventListener("click", reiniciar);
+
+  var t = 0;
+  var lastFrameTime = null;
+
+  function frame(now) {
+    var dt = 1;
+    if (lastFrameTime !== null) {
+      dt = (now - lastFrameTime) / 16.666;
+      if (!isFinite(dt) || dt <= 0) dt = 1;
+      dt = Math.min(dt, 3);
+    }
+    lastFrameTime = now;
+
+    if (!reduceMotion) {
+      var lerpFactor = 1 - Math.pow(1 - 0.08, dt);
+      mouse.x += (mouseTarget.x - mouse.x) * lerpFactor;
+      mouse.y += (mouseTarget.y - mouse.y) * lerpFactor;
+
+      t += 0.016 * dt;
+      capa.rotation.y = t * 0.25; capa.rotation.x = t * 0.12;
+      nucleo.rotation.y = -t * 0.35; nucleo.rotation.x = t * 0.18;
+      nucleoHalo.rotation.y = -t * 0.28; nucleoHalo.rotation.x = t * 0.22;
+
+      CONSTELACIONES.forEach(function (con) { con.grupo.rotation.z = Math.sin(t * 0.15) * 0.04; });
+
+      // ADN final: "girando" — la nube de partículas entera gira como una
+      // sola pieza.
+      if (adnParticulas) adnGroup.rotation.y += 0.004 * dt;
+
+      for (var j = 0; j < particleCount; j++) {
+        var ang = angles0[j] + t * speeds[j];
+        positions[j * 3] = Math.cos(ang) * radii[j];
+        positions[j * 3 + 2] = Math.sin(ang) * radii[j];
+        var flicker = 0.55 + 0.45 * Math.sin(t * twinkleSpeed[j] + twinklePhase[j]);
+        if (flashTimer[j] > 0) {
+          flashTimer[j] -= dt;
+          flicker += flashStrength[j] * Math.max(0, flashTimer[j] / 12);
+        } else if (Math.random() < 0.0025 * dt) {
+          flashTimer[j] = 12; flashStrength[j] = 1.6 + Math.random() * 1.4;
+        }
+        colorsArr[j * 3] = baseColorArr[j * 3] * flicker;
+        colorsArr[j * 3 + 1] = baseColorArr[j * 3 + 1] * flicker;
+        colorsArr[j * 3 + 2] = baseColorArr[j * 3 + 2] * flicker;
+      }
+      particleGeo.attributes.position.needsUpdate = true;
+      particleGeo.attributes.color.needsUpdate = true;
+
+      camera.position.x = camBase.x + mouse.x * 0.5;
+      camera.position.y = camBase.y - mouse.y * 0.35;
+      camera.position.z = camBase.z;
+      camera.lookAt(camLook.x, camLook.y, camLook.z);
+    }
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  window.addEventListener("beforeunload", function () {
+    nucleoGeo.dispose(); nucleoMat.dispose();
+    nucleoHaloGeo.dispose(); nucleoHaloMat.dispose();
+    capaGeo.dispose(); capaMat.dispose();
+    particleGeo.dispose(); particleMat.dispose();
+    glowTex.dispose(); glowMat.dispose();
+    sparkPool.forEach(function (s) { s.mesh.geometry.dispose(); s.mat.dispose(); });
+    dnaGlowTex.dispose();
+    if (adnParticulas) { adnParticulas.geo.dispose(); adnParticulas.mat.dispose(); }
+    CONSTELACIONES.forEach(function (con) {
+      con.glowTex.dispose();
+      con.pulso.geometry.dispose(); con.pulsoMat.dispose();
+      con.geoGrande.dispose(); con.geoChica.dispose();
+      con.nodos.forEach(function (nodo) { nodo.mat.dispose(); nodo.glowMat.dispose(); });
+      con.aristas.forEach(function (m) { m.dispose(); });
+    });
+    renderer.dispose();
+  });
+})();
+</script>
+</body>
+</html>
