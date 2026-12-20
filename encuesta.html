@@ -203,7 +203,18 @@
      note "más oscuro" partiendo de un fondo que ya era casi negro. Mismo
      valor en los 3 lugares que deben coincidir (CSS, clearColor del
      renderer, color de la niebla). */
-  html, body { margin: 0; padding: 0; background: #000000; overflow: hidden; height: 100%; }
+  /* Bug real reportado por Sebas (iPhone, Safari dentro del navegador in-app
+     de WhatsApp): la tarjeta final y la tarjeta de preguntas se salían por
+     los lados y la del final tapaba la etiqueta del pie (CIRO / "El ADN de
+     tu marca..."). No reproducible en Chromium headless (Playwright) porque
+     es un comportamiento propio del motor WebKit real: "text autosizing"
+     (font boosting) — WebKit agranda automáticamente el font-size del texto
+     dentro de columnas angostas para legibilidad, lo que infla el contenido
+     más allá del ancho/alto pensado para las tarjetas. Confirmado con
+     Nemotron. Fix: desactivar el autosizing (no cambia ningún tamaño de
+     fuente del diseño, solo evita que WebKit los agrande solo) + blindar
+     el texto contra desbordes residuales con overflow-wrap. */
+  html, body { margin: 0; padding: 0; background: #000000; overflow: hidden; height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { color: #F6F4F8; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
   #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   #fallback {
@@ -293,7 +304,8 @@
 
   #panelPregunta {
     position: fixed; left: 50%; bottom: 100px; z-index: 4; transform: translateX(-50%);
-    width: min(440px, calc(100vw - 48px)); padding: 20px 22px; border-radius: 16px;
+    width: min(440px, calc(100vw - 48px)); max-width: 100%; padding: 20px 22px; border-radius: 16px;
+    overflow-wrap: break-word;
     background: color-mix(in srgb, #0D0D12 70%, transparent); backdrop-filter: blur(6px);
     border: 1px solid color-mix(in srgb, var(--acc, #00BFFF) 35%, #23232E);
     box-shadow: 0 0 60px color-mix(in srgb, var(--acc, #00BFFF) 22%, transparent);
@@ -306,11 +318,12 @@
   #panelPregunta .btn { margin-top: 16px; width: 100%; text-align: center; }
   /* Opciones de respuesta real por pregunta (texto / única / múltiple) —
      pedido de Sebas: "ya lo pueden montar con las preguntas para responder". */
-  #panelOpciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; }
+  #panelOpciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; max-width: 100%; }
   #panelOpciones .opt {
     cursor: pointer; border: 1.5px solid #23232E; border-radius: 99px; padding: 8px 14px;
     font-size: 0.78rem; color: #C9C9D2; background: rgba(255,255,255,.04);
     transition: border-color .15s ease, background .15s ease, color .15s ease;
+    max-width: 100%; overflow-wrap: break-word;
   }
   #panelOpciones .opt:hover { border-color: var(--acc, #00BFFF); }
   #panelOpciones .opt.selected { background: var(--acc, #00BFFF); border-color: var(--acc, #00BFFF); color: #05050A; font-weight: 600; }
@@ -346,6 +359,15 @@
     max-width: 390px; width: min(390px, 88vw); padding: 30px 26px; border-radius: 18px; text-align: center;
     background: color-mix(in srgb, #0D0D12 85%, transparent); backdrop-filter: blur(8px);
     border: 1px solid color-mix(in srgb, #00FFFF 35%, #23232E);
+    overflow-wrap: break-word;
+    /* Para que la tarjeta nunca tape la etiqueta fija del pie (.hud) cuando
+       el contenido es alto y el navegador real tiene menos alto disponible
+       (barra del in-app de WhatsApp, autosizing de texto de WebKit, etc.):
+       se limita su alto y, si no cabe, se deja scrollear adentro en vez de
+       desbordar sobre el pie. */
+    max-height: calc(100vh - 170px);
+    max-height: calc(100dvh - 170px);
+    overflow-y: auto;
   }
   /* Sebas (19 dic, viendo el resultado real): "este degradado siento que no
      es muy prospecting people" — el botón primario hereda var(--acc), que acá
