@@ -327,10 +327,22 @@
   }
   #panelOpciones .opt:hover { border-color: var(--acc, #00BFFF); }
   #panelOpciones .opt.selected { background: var(--acc, #00BFFF); border-color: var(--acc, #00BFFF); color: #05050A; font-weight: 600; }
+  /* Bug real reportado por Sebas (iPhone, navegador in-app de WhatsApp,
+     después del fix anterior): toda la página quedaba corrida/cortada por
+     la izquierda justo después de usar el input de correo. Causa real
+     (confirmada con Nemotron): iOS Safari/WebKit hace zoom automático al
+     enfocar un <input> con font-size menor a 16px (este input tenía
+     0.85rem = 13.6px); con html,body en overflow:hidden y elementos
+     position:fixed, ese zoom deja un pan/desplazamiento residual hacia la
+     izquierda que no se revierte solo. Fix estándar: subir el font-size del
+     input a 16px (1rem) para que iOS nunca dispare el auto-zoom. El tamaño
+     visual del texto escrito en el input crece apenas un poco (13.6px a
+     16px) — cambio mínimo y necesario para evitar el bug real, no toca
+     colores, fuentes de marca ni el resto del diseño aprobado. */
   #panelOpciones input[type="text"] {
     width: 100%; margin: 2px 0 2px; padding: 10px 12px; border-radius: 10px;
     border: 1.5px solid #23232E; background: rgba(255,255,255,.04); color: #F6F4F8;
-    font-size: 0.85rem; font-family: 'Inter', sans-serif;
+    font-size: 1rem; font-family: 'Inter', sans-serif;
   }
   #panelOpciones input[type="text"]:focus { outline: none; border-color: var(--acc, #00BFFF); }
   #btnAccion:disabled { opacity: .4; cursor: not-allowed; }
@@ -360,6 +372,11 @@
     background: color-mix(in srgb, #0D0D12 85%, transparent); backdrop-filter: blur(8px);
     border: 1px solid color-mix(in srgb, #00FFFF 35%, #23232E);
     overflow-wrap: break-word;
+    /* En celular, 88vw dejaba casi todo el ancho ocupado por la tarjeta
+       (Sebas: "la tarjeta final sigue tapando el ADN de partículas" — quiere
+       verlo). Abajo de 480px se angosta más la tarjeta para garantizar una
+       franja visible a la izquierda donde se siga viendo el ADN detrás,
+       sin tocar cómo se ve en pantallas más anchas (eso sigue igual). */
     /* Para que la tarjeta nunca tape la etiqueta fija del pie (.hud) cuando
        el contenido es alto y el navegador real tiene menos alto disponible
        (barra del in-app de WhatsApp, autosizing de texto de WebKit, etc.):
@@ -368,6 +385,9 @@
     max-height: calc(100vh - 170px);
     max-height: calc(100dvh - 170px);
     overflow-y: auto;
+  }
+  @media (max-width: 480px) {
+    #panelFinal .card { width: min(390px, calc(100vw - 142px)); padding: 26px 20px; }
   }
   /* Sebas (19 dic, viendo el resultado real): "este degradado siento que no
      es muy prospecting people" — el botón primario hereda var(--acc), que acá
@@ -379,13 +399,20 @@
      acá, sin tocar el estilo de #panelPregunta .btn (ese sí debe seguir el
      color de cada agente mientras se responde). */
   #panelFinal .btn.primary { background: linear-gradient(100deg, #FF0302 0%, #FF0302 72%, #7903FF 100%); }
+  /* Encontrado al blindar el ancho de esta tarjeta en celular (ver media
+     query arriba): #btnVolver ("← Volver a probar desde el inicio") no tenía
+     ancho propio y .btn trae white-space:nowrap, así que su texto largo no
+     podía achicarse ni envolver — en una tarjeta angosta eso lo hacía salirse
+     por fuera de la tarjeta (y de la pantalla). Mismo arreglo que ya usa
+     #panelPregunta .btn: ancho completo + texto que sí puede envolver. */
+  #panelFinal #btnVolver { width: 100%; white-space: normal; }
   #panelFinal h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2rem; margin: 0 0 14px; }
   #panelFinal p { font-size: 0.92rem; color: #8A8A98; margin: 0 0 18px; }
   /* Puntuación/diagnóstico del perfil (pedido aparte de Sebas) — texto propio,
      NUNCA un precio (regla dura repetida en el mismo pedido). */
   #panelFinalDiagnostico { font-size: 0.88rem; color: #F6F4F8; font-weight: 600; margin: 0 0 10px; }
   .final-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
-  .final-cta a { text-decoration: none; flex: 1 1 auto; }
+  .final-cta a { text-decoration: none; flex: 1 1 auto; white-space: normal; }
   /* NOIZ: "entrar sin que se vea el recuadro" — sin caja, solo título + botón flotando sobre la escena */
   #panelNoiz .card { background: none; backdrop-filter: none; border: none; box-shadow: none; padding: 0; }
   #panelNoiz h2 { text-shadow: 0 0 20px rgba(255,0,0,.4); }
@@ -1105,6 +1132,12 @@
       input.addEventListener("input", function () {
         respuestas[pregunta.key] = { valor: input.value, label: input.value };
         actualizarBotonContinuar(pregunta);
+      });
+      // Red de seguridad extra para el bug de iOS (ver comentario del CSS de
+      // este input): si por lo que sea queda un pan/zoom residual al salir
+      // del campo, esto lo repone sin que el usuario tenga que hacer nada.
+      input.addEventListener("blur", function () {
+        window.scrollTo(0, 0);
       });
       panelOpciones.appendChild(input);
     } else {
