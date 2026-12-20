@@ -269,8 +269,21 @@
   }
   .hud .tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; transition: color 0.3s ease; }
   .hud .progreso { font-size: 0.78rem; color: #8A8A98; }
+  /* Bug real reportado por Sebas (tocar "Entrar" en celular llevaba directo
+     a "Agendar llamada"): este .btn forzaba su propio pointer-events:auto,
+     SIN relacion con el panel que lo contiene. pointer-events se hereda,
+     pero un valor explicito en el hijo siempre gana sobre el "none" heredado
+     del padre -- asi que un .btn dentro de un panel OCULTO (sin .show,
+     pointer-events:none en el contenedor) seguia siendo tocable de verdad,
+     aunque invisible. En celulares angostos, el layout invisible de
+     "Agendar llamada" (dentro de #panelFinal, oculto) quedaba superpuesto
+     justo donde cae el toque sobre el círculo "Entrar" visible, y el toque
+     real se lo llevaba el botón invisible. Revisado con Nemotron: los 4
+     usos de .btn (btnAccion/btnAgendar/btnReclamarPdf/btnVolver) están todos
+     anidados en alguno de los 3 paneles con .show, así que ya no hace falta
+     pointer-events:auto acá -- lo hereda del panel cuando corresponde. */
   .btn {
-    pointer-events: auto; cursor: pointer; border: 1.5px solid #23232E; border-radius: 99px;
+    cursor: pointer; border: 1.5px solid #23232E; border-radius: 99px;
     padding: 12px 22px; font-size: 0.85rem; font-weight: 600; color: #F6F4F8;
     background: rgba(20,20,27,.65); backdrop-filter: blur(3px);
     transition: border-color .15s ease, background .15s ease, opacity .15s ease; white-space: nowrap;
@@ -1457,13 +1470,17 @@
     resultadoPerfil = null;
     panelFinalDiagnostico.textContent = "";
     btnReclamarPdf.href = "#";
-    // Blindaje encontrado al probar un segundo ciclo con Playwright (no es
-    // explotable con un click real: #panelPregunta tiene pointer-events:none
-    // mientras no tiene .show, así que un mouse/touch real no puede tocar un
-    // botón "habilitado" dentro de un panel oculto) — pero un .click()
-    // programático sí puede, y dejar btnAccion.disabled y __preguntaLista con
-    // el valor de la pregunta anterior podía disparar responderEstrella()
-    // con starIdx todavía en -1 (recién reiniciado). Se resetean ambos acá.
+    // Blindaje encontrado al probar un segundo ciclo con Playwright: dejar
+    // btnAccion.disabled y __preguntaLista con el valor de la pregunta
+    // anterior podía disparar responderEstrella() con starIdx todavía en -1
+    // (recién reiniciado). Se resetean ambos acá.
+    // CORRECCIÓN (19 dic, bug real de Sebas con clicks reales en celular):
+    // esta nota decía antes que un panel oculto (pointer-events:none, sin
+    // .show) no podía recibir un click/touch real — eso era INCORRECTO:
+    // antes de quitar pointer-events:auto de la regla compartida .btn (ver
+    // arriba), CUALQUIER .btn dentro de un panel oculto SÍ era tocable de
+    // verdad, invisible y todo, porque .btn forzaba su propio
+    // pointer-events:auto por encima del "none" heredado del contenedor.
     btnAccion.disabled = true;
     window.__preguntaLista = false;
     // Reset del árbol de ramas: hay que anular nodo.pregunta de LYRA/KROMA/SOL
