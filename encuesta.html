@@ -365,29 +365,74 @@
     position: fixed; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: flex-end;
     padding-right: max(32px, env(safe-area-inset-right, 0px));
     opacity: 0; pointer-events: none; transition: opacity .5s ease;
+    box-sizing: border-box;
+    /* Sebas (19 dic): en celular la tarjeta se montaba encima de la
+       etiqueta fija de arriba (.topbar), que ahora puede ocupar 2 líneas
+       (brand + badge envuelto). Antes solo se reservaba espacio abajo (para
+       .hud) y la tarjeta se centraba en TODO el alto, así que su margen de
+       arriba (la mitad de lo que sobraba) no alcanzaba a cubrir la .topbar
+       de 2 líneas. Con padding-top/padding-bottom reales en el contenedor
+       flex, align-items:center ya centra solo en el espacio que queda
+       *después* del padding — así se garantizan los dos huecos (arriba para
+       .topbar, abajo para .hud) en vez de uno solo repartido a ciegas. */
+    padding-top: max(112px, calc(env(safe-area-inset-top, 0px) + 100px));
+    padding-bottom: max(170px, calc(env(safe-area-inset-bottom, 0px) + 160px));
   }
   #panelFinal.show { opacity: 1; pointer-events: auto; }
   #panelFinal .card {
     max-width: 390px; width: min(390px, 88vw); padding: 30px 26px; border-radius: 18px; text-align: center;
-    background: color-mix(in srgb, #0D0D12 85%, transparent); backdrop-filter: blur(8px);
+    /* Sebas (19 dic): "quiero que el recuadro sea casi transparente, para
+       que el ADN se vea a través de él" — antes el fondo era 85% opaco
+       (prácticamente sólido). Se baja a un vidrio esmerilado real: poca
+       opacidad + desenfoque (así las partículas del ADN detrás se ven, pero
+       vueltas un blur suave que no compite con el texto). Tinte en paleta PP
+       (morado #7903FF muy tenue) en vez de negro puro.
+       Revisado con Nemotron, 3 ajustes sobre la primera versión:
+       1) background-color + background-image por separado (no en un solo
+          shorthand): Safari iOS tiene un bug conocido donde un shorthand
+          "background" que mezcla color-mix() + radial-gradient() a veces no
+          aplica bien el gradient si no hay antes un background-color
+          explícito y separado.
+       2) blur bajado de 16px a 10px: backdrop-filter con blur alto es muy
+          costoso en GPU móvil, y acá además hay un fondo WebGL animado
+          detrás corriendo todo el tiempo — 16px arriesgaba framerate bajo
+          en iPhone real.
+       3) opacidad subida de 30% a 42%: a 30% el riesgo real es que el texto
+          se vuelva ilegible sobre el ADN en movimiento; 42% ya deja ver
+          claramente las partículas detrás (vs. el 85% anterior, que era
+          casi sólido) sin perder legibilidad, reforzado con el text-shadow
+          de abajo. */
+    background-color: color-mix(in srgb, #0D0D12 42%, transparent);
+    background-image: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, #7903FF 16%, transparent), transparent 70%);
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
     border: 1px solid color-mix(in srgb, #00FFFF 35%, #23232E);
+    box-shadow: 0 12px 50px rgba(0,0,0,.35);
     overflow-wrap: break-word;
     /* En celular, 88vw dejaba casi todo el ancho ocupado por la tarjeta
        (Sebas: "la tarjeta final sigue tapando el ADN de partículas" — quiere
        verlo). Abajo de 480px se angosta más la tarjeta para garantizar una
        franja visible a la izquierda donde se siga viendo el ADN detrás,
        sin tocar cómo se ve en pantallas más anchas (eso sigue igual). */
-    /* Para que la tarjeta nunca tape la etiqueta fija del pie (.hud) cuando
-       el contenido es alto y el navegador real tiene menos alto disponible
-       (barra del in-app de WhatsApp, autosizing de texto de WebKit, etc.):
-       se limita su alto y, si no cabe, se deja scrollear adentro en vez de
-       desbordar sobre el pie. */
-    max-height: calc(100vh - 170px);
-    max-height: calc(100dvh - 170px);
+    /* Para que la tarjeta nunca tape ni la .topbar (arriba) ni la etiqueta
+       fija del pie .hud (abajo) cuando el contenido es alto y el navegador
+       real tiene menos alto disponible (barra del in-app de WhatsApp,
+       autosizing de texto de WebKit, etc.): se limita su alto exactamente al
+       espacio que deja el padding de #panelFinal, y si no cabe, se deja
+       scrollear adentro en vez de desbordar sobre el encabezado o el pie. */
+    max-height: calc(100vh - 282px);
+    max-height: calc(100dvh - 282px);
     overflow-y: auto;
   }
   @media (max-width: 480px) {
     #panelFinal .card { width: min(390px, calc(100vw - 142px)); padding: 26px 20px; }
+  }
+  /* Con el fondo ahora casi transparente, el texto queda directamente sobre
+     las partículas del ADN en movimiento — se le da una sombra suave para
+     que siga siendo legible en cualquier punto del fondo, sin volver a
+     oscurecer la tarjeta entera. */
+  #panelFinal h2, #panelFinal p, #panelFinalDiagnostico {
+    text-shadow: 0 2px 10px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.5);
   }
   /* Sebas (19 dic, viendo el resultado real): "este degradado siento que no
      es muy prospecting people" — el botón primario hereda var(--acc), que acá
