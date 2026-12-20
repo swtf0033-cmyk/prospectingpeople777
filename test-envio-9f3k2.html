@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba envío — no pública</title>
+<!-- Página de prueba, NO enlazada desde ningún lado (ni encuesta.html, ni
+     link.html, ni ningún menú) — sirve solo para que Sebas confirme, desde
+     su celular real, que el cambio de Formspree a Web3Forms sí entrega un
+     envío real al Gmail de PP, antes de tocar la encuesta real o master.
+     Usa exactamente el mismo método (fetch + JSON + access_key) que
+     enviarRespuestas() en prueba_constelacion.html, para que esta prueba
+     sea representativa de lo que pasaría en producción. Se puede borrar
+     en cuanto la prueba quede confirmada. -->
+<style>
+  body{background:#07060a;color:#f3f1f7;font-family:system-ui,-apple-system,sans-serif;max-width:480px;margin:40px auto;padding:0 20px;line-height:1.5}
+  button{background:#ff0302;color:#fff;border:none;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:600;width:100%;margin:16px 0}
+  pre{background:#140a12;border:1px solid #23232e;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+  .ok{color:#22e678} .bad{color:#ff1f3d}
+</style>
+</head>
+<body>
+  <h2>Prueba real — Web3Forms</h2>
+  <p>Esto NO es la encuesta. Es una prueba aparte para confirmar que un envío real llega al correo de PP.</p>
+  <button id="btnProbar">Enviar prueba real</button>
+  <p id="estado"></p>
+  <pre id="detalle"></pre>
+
+<script>
+var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+var WEB3FORMS_ACCESS_KEY = "485c931d-df9b-45bd-b078-b0def4a0c8fa";
+
+document.getElementById("btnProbar").addEventListener("click", function () {
+  var estado = document.getElementById("estado");
+  var detalle = document.getElementById("detalle");
+  estado.textContent = "Enviando…";
+  estado.className = "";
+  detalle.textContent = "";
+
+  var payload = {
+    access_key: WEB3FORMS_ACCESS_KEY,
+    subject: "PRUEBA REAL Web3Forms — celular de Sebas (" + new Date().toLocaleString("es-CO") + ")",
+    origen: "pagina_prueba_no_publica_9f3k2",
+    nota: "Si ves este correo en prospectingpeople777@gmail.com, el cambio de Formspree a Web3Forms sí funciona desde un navegador real."
+  };
+
+  fetch(WEB3FORMS_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function (resp) {
+    resp.json().then(function (data) {
+      var ok = resp.ok && data && data.success;
+      estado.textContent = ok ? "✅ Envío aceptado — revisa prospectingpeople777@gmail.com" : "❌ Falló (status " + resp.status + ")";
+      estado.className = ok ? "ok" : "bad";
+      detalle.textContent = JSON.stringify(data, null, 2);
+    }).catch(function () {
+      estado.textContent = "⚠️ Respondió status " + resp.status + " pero no pude leer el detalle";
+      estado.className = "bad";
+    });
+  }).catch(function (err) {
+    estado.textContent = "❌ Error de red (no llegó ni respuesta)";
+    estado.className = "bad";
+    detalle.textContent = String(err);
+  });
+});
+</script>
+</body>
+</html>
