@@ -225,16 +225,30 @@
     background: radial-gradient(130% 95% at 50% 50%, transparent 30%, rgba(139,43,255,.55) 100%);
     opacity: 0;
   }
+  /* Sebas (19 dic, viendo el resultado real en celular): el título
+     "PROSPECTING PEOPLE" se montaba encima de esta etiqueta. .badge/.brand
+     eran dos position:fixed independientes en la misma fila (uno a la
+     izquierda, otro a la derecha) sin ningún mecanismo que evite que se
+     encimen cuando, a un ancho angosto, los dos juntos ya no caben en una
+     sola fila. Se unen en .topbar (flexbox con wrap): en pantallas anchas
+     siguen viéndose en la misma fila que antes (badge empujado a la derecha
+     con margin-left:auto), pero en celular, si no caben, el badge cae solo a
+     una segunda línea en vez de superponerse — sin tocar paleta ni el resto
+     del diseño aprobado. */
+  .topbar {
+    position: fixed; top: max(18px, env(safe-area-inset-top, 0px));
+    left: max(24px, env(safe-area-inset-left, 0px)); right: max(18px, env(safe-area-inset-right, 0px));
+    z-index: 3; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 12px;
+  }
   .badge {
-    position: fixed; top: max(18px, env(safe-area-inset-top, 0px)); right: max(18px, env(safe-area-inset-right, 0px));
-    z-index: 3; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
     color: #8A8A98; background: rgba(20,20,27,.55); border: 1px solid #23232E;
     border-radius: 99px; padding: 6px 12px; backdrop-filter: blur(3px);
+    margin-left: auto; order: 2; min-width: 0; max-width: 100%; box-sizing: border-box;
   }
   .brand {
-    position: fixed; top: max(18px, env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px));
-    z-index: 3; font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif; font-weight: 400;
-    font-size: 1.7rem; letter-spacing: 0.03em; color: #F6F4F8;
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif; font-weight: 400;
+    font-size: 1.7rem; letter-spacing: 0.03em; color: #F6F4F8; order: 1;
   }
   /* Sebas, 3ra vez: "no me gustan para nada" — se quita por completo el
      efecto de gema/neón (gradiente, stroke, glow, barrido animado). Pedido
@@ -358,8 +372,10 @@
 <div id="fallback"></div>
 <div id="noizOverlay"></div>
 <div id="intensidadOverlay"></div>
-<div class="badge">Prueba de rumbo — constelaciones (VEGA·LYRA·KROMA·SOL·CIRO)</div>
-<div class="brand">Prospecting <span class="p-adn">People</span></div>
+<div class="topbar">
+  <div class="brand">Prospecting <span class="p-adn">People</span></div>
+  <div class="badge">Prueba de rumbo — constelaciones (VEGA·LYRA·KROMA·SOL·CIRO)</div>
+</div>
 <div id="cargandoTxt">Cargando<span class="puntos">...</span></div>
 <!-- Pedido de Sebas: "música con ElevenLabs que acompañe esa tensión que
      sube" — ambiente generado (eleven_text_to_sound_v2, ~28s), su volumen se
