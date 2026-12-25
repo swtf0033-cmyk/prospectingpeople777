@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu regalo de Mariana · ¿Qué le pasa a tu cabello?</title>
+<meta name="description" content="Un test de 3 minutos de Mariana (@by_marianne66): tus 7 dolores del cabello, tu diagnóstico y la rutina que te recomienda.">
+<meta name="theme-color" content="#8060a6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/raiz.css">
+<style>
+  .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column;
+    padding: calc(14px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  /* barra de progreso: una hebra que se llena */
+  .progreso { display: flex; align-items: center; gap: 10px; height: 34px; margin-bottom: 8px; }
+  .progreso .atras { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--lila-c); color: var(--morado-o); cursor: pointer; display: grid; place-items: center; flex: none; }
+  .progreso svg { flex: 1; height: 22px; overflow: visible; }
+  .progreso .base { stroke: var(--lila); }
+  .progreso .lleno { stroke: var(--morado); transition: stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1); }
+  .pantalla { flex: 1; display: flex; flex-direction: column; animation: entra .45s cubic-bezier(.3,.7,.2,1) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+  .pie { margin-top: auto; padding-top: 22px; display: grid; gap: 10px; }
+  .espacio { height: 18px; }
+
+  /* bienvenida */
+  .arco { position: relative; margin: 18px auto 0; width: min(78%, 320px); aspect-ratio: 4 / 5; border-radius: 999px 999px 26px 26px; overflow: hidden; background: var(--lila-c); box-shadow: var(--sombra); }
+  .arco img { width: 100%; height: 100%; object-fit: cover; }
+  .regalo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #fff; color: var(--morado-o); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--sombra); }
+  .bienvenida { text-align: center; }
+  .chips-info { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chips-info span { background: var(--lila-c); color: var(--morado-o); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+
+  /* dolores */
+  .tarjeta { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 18px 18px 20px; margin-top: 14px; }
+  .tarjeta canvas { width: 100%; height: 230px; display: block; }
+  .contador { display: flex; gap: 6px; justify-content: center; margin: 4px 0 2px; }
+  .contador i { width: 8px; height: 8px; border-radius: 50%; background: var(--lila); transition: background .3s, transform .3s; }
+  .contador i.hecho { background: var(--morado); }
+  .contador i.ahora { background: var(--morado); transform: scale(1.4); }
+  .frecuencia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .frecuencia .op { justify-content: center; text-align: center; padding: 14px 6px; font-weight: 600; }
+  .dato { margin-top: 14px; background: var(--lila-c); border-radius: 16px; padding: 14px 15px; font-size: 15px; animation: entra .35s both; }
+  .dato b { color: var(--profundo); }
+
+  /* analizando */
+  .analizando { text-align: center; justify-content: center; }
+  .analizando canvas { width: 100%; height: 320px; }
+  .analizando p { font-family: var(--titulo); font-style: italic; font-size: 24px; color: var(--morado-o); min-height: 1.4em; margin: 6px 0 0; }
+
+  /* diagnóstico */
+  .principal { background: linear-gradient(160deg, #8060a6, #5b3a8c); color: #fff; border-radius: var(--radio); padding: 20px; margin-top: 14px; display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; box-shadow: var(--sombra); }
+  .principal h2 { color: #fff; }
+  .principal .ojo { color: #e6dbff; }
+  .principal canvas { width: 110px; height: 150px; }
+  .tipo { display: inline-block; margin-top: 8px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+  .barras { margin-top: 18px; display: grid; gap: 9px; }
+  .barra { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: center; font-size: 14px; }
+  .barra .riel { height: 12px; background: var(--lila-c); border-radius: 999px; overflow: hidden; }
+  .barra .riel i { display: block; height: 100%; width: 0; background: var(--lila); border-radius: 999px; transition: width 1s cubic-bezier(.3,.7,.2,1); }
+  .barra.top .riel i { background: var(--morado); }
+  .barra.top { font-weight: 600; color: var(--profundo); }
+  .consejo { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .consejo:last-child { border-bottom: 0; }
+  .consejo .num { width: 34px; height: 34px; border-radius: 50%; background: var(--lila-c); color: var(--morado-o); display: grid; place-items: center; font-family: var(--titulo); font-weight: 600; font-size: 20px; }
+  .tarea { display: flex; gap: 12px; align-items: center; background: #f4f6f1; border: 1.5px dashed var(--salvia); border-radius: 16px; padding: 14px; margin-top: 14px; cursor: pointer; }
+  .tarea input { width: 24px; height: 24px; accent-color: #6f8263; flex: none; }
+  .tarea.lista span { text-decoration: line-through; color: var(--suave); }
+
+  /* paquete */
+  .productos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 14px -2px 0; }
+  .producto { flex: 0 0 74%; scroll-snap-align: start; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; }
+  .producto img, .producto .sinfoto { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--lila-c); }
+  .producto .sinfoto { display: grid; place-items: center; color: var(--morado); font-size: 13px; }
+  .producto div.txt { padding: 12px 14px 14px; }
+  .producto b { display: block; color: var(--profundo); }
+  .producto small { color: var(--suave); }
+  .producto .base { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--rosa); margin-bottom: 2px; }
+  .voz { font-family: var(--titulo); font-style: italic; font-size: 23px; line-height: 1.25; color: var(--profundo); margin: 16px 0 6px; text-wrap: pretty; }
+
+  /* resultado */
+  .listo { text-align: center; }
+  .burbuja { background: #e7f6ec; border-radius: 18px 18px 18px 4px; padding: 14px 16px; text-align: left; font-size: 15px; margin: 18px 0; box-shadow: var(--sombra); white-space: pre-line; }
+  .ok-envio { color: #1f6f3e; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+<div class="demo-aviso" id="demo" hidden>Modo demo: lo que llenes se guarda solo en este celular, nadie lo recibe.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/contenido.js"></script>
+<script src="js/hebra.js"></script>
+<script src="js/datos.js"></script>
+<script>
+(function () {
+  const { DOLORES, PRODUCTOS, PAQUETES, OPCIONES, etiqueta, diagnosticar } = RAIZ;
+  const D = RAIZ_DATOS, CFG = RAIZ_CONFIG;
+  const $app = document.getElementById("app");
+  if (D.DEMO) { document.getElementById("demo").hidden = false; document.body.classList.add("con-demo"); }
+
+  // ---------- estado (se recuerda en este celular para seguir donde iba) ----------
+  const reelURL = (new URLSearchParams(location.search).get("r") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20) || null;
+  let S;
+  try { S = JSON.parse(localStorage.getItem("raiz_test") || "null"); } catch (e) { S = null; }
+  if (!S || !S.id) S = { id: D.uuid(), paso: 0, sub: 0, dolorIdx: 1, r: { origen: reelURL ? "reel" : null, reel: reelURL, procesos: [], cuidado: [], dolores: {} } };
+  const recordar = () => { try { localStorage.setItem("raiz_test", JSON.stringify(S)); } catch (e) {} };
+  try { if (!sessionStorage.getItem("raiz_visita")) { sessionStorage.setItem("raiz_visita", "1"); D.visita(S.id, reelURL || S.r.reel); } } catch (e) {}
+
+  let hebras = [];
+  const limpiarHebras = () => { hebras.forEach((h) => h.parar()); hebras = []; };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const guardar = (extra) => D.guardar(S.id, { ...S.r, ...extra, permiso: !!S.r.permiso }).catch(() => {});
+
+  // pasos: 0 bienvenida, 1 datos, 2 historia (5 preguntas), 3 dolores (7), 4 analizando, 5 diagnóstico, 6 paquete, 7 resultado
+  const TOTAL = 1 + 1 + 5 + 7 + 1 + 1 + 1 + 1;
+  const avance = () => [0, 1, 2, 7, 14, 15, 16, 17][S.paso] + (S.paso === 2 ? S.sub : S.paso === 3 ? S.dolorIdx - 1 : 0);
+
+  function cabecera() {
+    const L = 300, k = avance() / (TOTAL - 1);
+    const d = "M2 11 C 40 2, 70 20, 110 11 S 180 2, 220 11 S 280 20, 298 11";
+    return `<div class="progreso">
+      ${S.paso > 0 && S.paso !== 4 ? `<button class="atras" id="atras" aria-label="Volver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` : ""}
+      <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="${d}" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path class="lleno" d="${d}" fill="none" stroke-width="4.5" stroke-linecap="round" pathLength="${L}" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - k)}"/></svg></div>`;
+  }
+  function ir(paso, sub) { S.paso = paso; if (sub !== undefined) S.sub = sub; recordar(); pintar(); scrollTo(0, 0); }
+  function atras() {
+    if (S.paso === 2 && S.sub > 0) return ir(2, S.sub - 1);
+    if (S.paso === 3 && S.dolorIdx > 1) { S.dolorIdx--; return ir(3); }
+    if (S.paso === 3) return ir(2, 4);
+    if (S.paso === 5) return ir(3);
+    ir(Math.max(0, S.paso - 1));
+  }
+
+  // ---------- pantallas ----------
+  const P = {};
+
+  P[0] = () => `
+    <section class="pantalla bienvenida">
+      <div class="ojo">Tu regalo de Mariana</div>
+      <h1 style="margin-top:8px">Descubre qué le pasa a tu cabello</h1>
+      <p class="sub">Toca tus 7 dolores, mira tu diagnóstico y recibe la rutina que Mariana te recomienda.</p>
+      <div class="chips-info"><span>3 minutos</span><span>Gratis</span><span>Con ciencia y fuentes</span></div>
+      <div class="arco"><img src="img/mariana.jpg" alt="Mariana" onerror="this.onerror=null;this.src='img/flatlay.jpg';this.alt='Productos de Mariana'"><div class="regalo">Con cariño, de @by_marianne66</div></div>
+      <div class="pie"><button class="btn ancho" data-ir="1">Empezar mi test</button></div>
+    </section>`;
+
+  P[1] = () => {
+    const r = S.r;
+    return `
+    <section class="pantalla">
+      <div class="ojo">Paso 1 · Cuéntame de ti</div>
+      <h2 style="margin:6px 0 18px">¿A quién le mando tu resultado?</h2>
+      <form id="f1" novalidate>
+        <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="given-name" maxlength="60" value="${esc(r.nombre)}" placeholder="Como te dicen"></div>
+        <div class="campo"><label for="whatsapp">Tu WhatsApp</label><div class="tel"><span>+57</span><input id="whatsapp" inputmode="numeric" autocomplete="tel-national" maxlength="12" value="${esc(r.whatsapp)}" placeholder="300 123 4567"></div><div class="error" id="e-wa" hidden>Escribe tu celular de 10 dígitos (empieza por 3).</div></div>
+        <div class="campo"><label for="ciudad">Tu ciudad</label><input id="ciudad" autocomplete="address-level2" maxlength="50" value="${esc(r.ciudad)}" placeholder="Rionegro, Medellín…"></div>
+        <div class="campo"><label>¿Cómo llegaste aquí?</label><div class="opciones" id="origen">${OPCIONES.origen.map(([v, t]) => `<button type="button" class="op" data-v="${v}" aria-pressed="${r.origen === v}"><span class="marca"></span>${t}</button>`).join("")}</div></div>
+        <label class="permiso"><input type="checkbox" id="permiso" ${r.permiso ? "checked" : ""}><span>Acepto que Mariana (@by_marianne66) guarde estas respuestas y me escriba por WhatsApp sobre el cuidado de mi cabello. Puedo pedir que las borre cuando quiera.</span></label>
+      </form>
+      <div class="pie"><button class="btn ancho" id="seguir1" disabled>Seguir</button></div>
+    </section>`;
+  };
+
+  const DIBUJOS = {
+    liso: '<path d="M22 8v48M32 8v48M42 8v48" />',
+    ondulado: '<path d="M22 8c-6 8 6 14 0 22s6 14 0 26M32 8c-6 8 6 14 0 22s6 14 0 26M42 8c-6 8 6 14 0 22s6 14 0 26" />',
+    rizado: '<path d="M22 8c-7 4 7 8 0 12s7 8 0 12 7 8 0 12 7 8 0 12M32 8c-7 4 7 8 0 12s7 8 0 12 7 8 0 12 7 8 0 12M42 8c-7 4 7 8 0 12s7 8 0 12 7 8 0 12 7 8 0 12" />',
+    afro: '<path d="M20 8c-5 2 5 4 0 6s5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6M32 8c-5 2 5 4 0 6s5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6M44 8c-5 2 5 4 0 6s5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6 5 4 0 6" />',
+  };
+  const HISTORIA = [
+    { campo: "forma", titulo: "¿Cómo es tu cabello cuando se seca solo?", tipo: "uno", dibujos: true },
+    { campo: "cuero", titulo: "Tu cuero cabelludo, al día siguiente de lavarlo…", tipo: "uno" },
+    { campo: "procesos", titulo: "¿Qué le haces a tu cabello?", ayuda: "Marca todas las que apliquen.", tipo: "varios" },
+    { campo: "cuidado", titulo: "¿Cómo lo has cuidado hasta ahora?", ayuda: "Marca todas las que apliquen.", tipo: "varios", nota: "cuidado_nota", notaTxt: "¿Algo más? (opcional)" },
+    { campo: "proceso_con", titulo: "¿Ya te has hecho procesos con alguien?", ayuda: "Tinte, alisado, keratina, decoloración…", tipo: "uno", nota: "proceso_nota", notaTxt: "¿Qué te hiciste y con quién? (opcional)", notaSi: ["salon", "estilista"] },
+  ];
+  P[2] = () => {
+    const q = HISTORIA[S.sub], v = S.r[q.campo];
+    const sel = (x) => (q.tipo === "varios" ? (v || []).includes(x) : v === x);
+    const ops = OPCIONES[q.campo].map(([x, t]) => q.dibujos
+      ? `<button type="button" class="op dibujo" data-v="${x}" aria-pressed="${sel(x)}"><svg viewBox="0 0 64 64" fill="none" stroke="#6a36b8" stroke-width="3.2" stroke-linecap="round">${DIBUJOS[x]}</svg>${t}</button>`
+      : `<button type="button" class="op ${q.tipo === "varios" ? "multi" : ""}" data-v="${x}" aria-pressed="${sel(x)}"><span class="marca"></span>${t}</button>`).join("");
+    const verNota = q.nota && (!q.notaSi || q.notaSi.includes(v));
+    const listo = q.tipo === "varios" ? (v || []).length > 0 : !!v;
+    return `
+    <section class="pantalla">
+      <div class="ojo">Paso 2 · Tu historia · ${S.sub + 1} de ${HISTORIA.length}</div>
+      <h2 style="margin:6px 0 ${q.ayuda ? 4 : 18}px">${q.titulo}</h2>
+      ${q.ayuda ? `<p class="sub" style="margin:0 0 16px;font-size:15px">${q.ayuda}</p>` : ""}
+      <div class="opciones ${q.dibujos ? "dos" : ""}" id="ops">${ops}</div>
+      ${q.nota ? `<div class="campo" id="caja-nota" style="margin-top:14px" ${verNota ? "" : "hidden"}><label for="nota">${q.notaTxt}</label><textarea id="nota" rows="2" maxlength="300">${esc(S.r[q.nota])}</textarea></div>` : ""}
+      ${q.tipo === "varios" || q.nota ? `<div class="pie"><button class="btn ancho" id="seguir2" ${listo ? "" : "disabled"}>Seguir</button></div>` : ""}
+    </section>`;
+  };
+
+  const NIVEL = [0, 0.55, 1];
+  P[3] = () => {
+    const n = S.dolorIdx, d = DOLORES[n], v = S.r.dolores[n];
+    return `
+    <section class="pantalla">
+      <div class="ojo">Paso 3 · Tus 7 dolores</div>
+      <div class="contador" aria-label="Dolor ${n} de 7">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<i class="${i < n ? "hecho" : i === n ? "ahora" : ""}"></i>`).join("")}</div>
+      <div class="tarjeta">
+        <canvas id="hebra" aria-label="La hebra mostrando: ${esc(d.corto)}"></canvas>
+        <h2 style="text-align:center;margin-top:4px">${d.pregunta}</h2>
+        <div class="frecuencia" id="frec">${OPCIONES.frecuencia.map(([x, t]) => `<button type="button" class="op" data-v="${x}" aria-pressed="${v === x}">${t}</button>`).join("")}</div>
+        <div id="dato-caja">${v !== undefined ? dato(d) : ""}</div>
+      </div>
+      <div class="pie"><button class="btn ancho" id="seguir3" ${v === undefined ? "disabled" : ""}>${n < 7 ? "Siguiente dolor" : "Ver mi diagnóstico"}</button></div>
+    </section>`;
+  };
+  const dato = (d) => `<div class="dato"><b>¿Sabías?</b> ${esc(d.dato)} <span class="fuente">(${esc(RAIZ.FUENTES[d.fuente])})</span></div>`;
+
+  P[4] = () => `
+    <section class="pantalla analizando">
+      <canvas id="hebra"></canvas>
+      <p id="frase-an">Mirando tu forma de cabello…</p>
+      <div class="fuente" style="margin-top:8px">Mariana está mirando tus respuestas</div>
+    </section>`;
+
+  P[5] = () => {
+    const dx = diagnosticar(S.r), n = dx.principal;
+    const tit = n ? DOLORES[n].titulo : "Tu cabello está en equilibrio";
+    const maxP = Math.max(2.5, ...Object.values(dx.puntos));
+    return `
+    <section class="pantalla">
+      <div class="ojo">Paso 4 · Tu diagnóstico${S.r.nombre ? ", " + esc(S.r.nombre) : ""}</div>
+      <div class="principal">
+        <div><div class="ojo">${n ? "Tu dolor principal" : "Buenas noticias"}</div><h2 style="margin-top:4px">${esc(tit)}</h2>${dx.tipo ? `<span class="tipo">${esc(dx.tipo)}</span>` : ""}</div>
+        <canvas id="hebra" aria-hidden="true"></canvas>
+      </div>
+      <h3 style="margin-top:22px">Tus 7 dolores</h3>
+      <div class="barras">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<div class="barra ${i === n ? "top" : ""}"><span>${DOLORES[i].corto}</span><div class="riel"><i data-w="${Math.round((dx.puntos[i] / maxP) * 100)}"></i></div></div>`).join("")}</div>
+      <h3 style="margin-top:24px">Tres cosas para tu tipo</h3>
+      <div>${dx.consejos.map((c, i) => `<div class="consejo"><span class="num">${i + 1}</span><div>${esc(c.texto)}<div class="fuente">${esc(c.fuente)}</div></div></div>`).join("")}</div>
+      <label class="tarea ${S.tareaLista ? "lista" : ""}"><input type="checkbox" id="tarea" ${S.tareaLista ? "checked" : ""}><span><b>Tu tarea:</b> ${esc(dx.tarea)}</span></label>
+      <p class="fuente" style="margin-top:12px">Información general, no un tratamiento. Si tienes caída fuerte, heridas o picazón que no se va, consulta a un dermatólogo.</p>
+      <div class="pie"><button class="btn ancho" data-ir="6">Ver lo que Mariana te recomienda</button></div>
+    </section>`;
+  };
+
+  P[6] = () => {
+    const dx = diagnosticar(S.r), pq = PAQUETES[dx.paquete];
+    return `
+    <section class="pantalla">
+      <div class="ojo">Paso 5 · Tu paquete</div>
+      <h2 style="margin-top:6px">${esc(pq.nombre)}</h2>
+      <p class="voz">“${esc((pq.vozPor && pq.vozPor[dx.principal]) || pq.voz)}”</p>
+      <div class="firma">Con cariño, Mariana</div>
+      <div class="productos">${pq.productos.map((k, i) => { const p = PRODUCTOS[k];
+        return `<div class="producto">${p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}" loading="lazy">` : `<div class="sinfoto">Foto pronto</div>`}
+          <div class="txt">${i === 0 ? `<span class="base">El favorito de Mariana</span>` : ""}<b>${esc(p.nombre)}</b><small>${esc(p.uso)}</small></div></div>`; }).join("")}</div>
+      ${pq.productos.length > 1 ? `<p class="fuente" style="text-align:center;margin:0">Desliza para ver todos →</p>` : ""}
+      <div class="pie"><button class="btn ancho" data-ir="7">Quiero mi resultado</button></div>
+    </section>`;
+  };
+
+  function mensajeWA() {
+    const dx = diagnosticar(S.r), pq = PAQUETES[dx.paquete];
+    return [`Hola Mariana, soy ${S.r.nombre || ""}. Hice tu test de los 7 dolores.`,
+      `Mi dolor principal: ${dx.principal ? DOLORES[dx.principal].titulo : "ninguno, mi cabello está en equilibrio"}.`,
+      dx.tipo ? `Mi cabello: ${dx.tipo}.` : null, `Me salió el paquete: ${pq.nombre}.`, `¿Me cuentas cómo empezar?`].filter(Boolean).join("\n");
+  }
+  P[7] = () => `
+    <section class="pantalla listo">
+      <div class="ojo">Último paso</div>
+      <h2 style="margin-top:6px">Recibe tu resultado en el WhatsApp de Mariana</h2>
+      <p class="sub">Se abre su chat con tu resultado ya escrito. Solo toca enviar y ella te responde por ahí.</p>
+      <div class="burbuja">${esc(mensajeWA())}</div>
+      <div class="pie">
+        <a class="btn ancho wa" id="wa" href="https://wa.me/${CFG.WHATSAPP_MARIANA}?text=${encodeURIComponent(mensajeWA())}" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+          Recibir mi resultado</a>
+        <div class="ok-envio" id="ok" ${S.pidio ? "" : "hidden"}>¡Listo! Si no se abrió el chat, escríbele a Mariana al +57 ${CFG.WHATSAPP_MARIANA.slice(2, 5)} ${CFG.WHATSAPP_MARIANA.slice(5, 8)} ${CFG.WHATSAPP_MARIANA.slice(8)}.</div>
+        <button class="enlace" data-ir="5">Volver a ver mi diagnóstico</button>
+      </div>
+    </section>`;
+
+  // ---------- pintar y conectar ----------
+  function pintar() {
+    limpiarHebras();
+    $app.innerHTML = cabecera() + P[S.paso]();
+    const a = document.getElementById("atras"); if (a) a.onclick = atras;
+    $app.querySelectorAll("[data-ir]").forEach((b) => (b.onclick = () => ir(+b.dataset.ir)));
+    (CONECTAR[S.paso] || (() => {}))();
+  }
+  const CONECTAR = {
+    1() {
+      const f = (id) => document.getElementById(id), btn = f("seguir1");
+      const limpiarTel = (s) => s.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, "");
+      const valido = () => f("nombre").value.trim().length >= 2 && /^3\d{9}$/.test(limpiarTel(f("whatsapp").value)) && f("ciudad").value.trim().length >= 2 && !!S.r.origen && f("permiso").checked;
+      const revisar = () => { btn.disabled = !valido(); };
+      ["nombre", "whatsapp", "ciudad"].forEach((id) => f(id).addEventListener("input", revisar));
+      f("whatsapp").addEventListener("blur", () => { const t = limpiarTel(f("whatsapp").value); f("e-wa").hidden = !t || /^3\d{9}$/.test(t); });
+      f("permiso").onchange = revisar;
+      f("origen").querySelectorAll(".op").forEach((b) => (b.onclick = () => { S.r.origen = b.dataset.v; f("origen").querySelectorAll(".op").forEach((x) => x.setAttribute("aria-pressed", x === b)); revisar(); }));
+      revisar();
+      btn.onclick = () => {
+        if (!valido()) return;
+        Object.assign(S.r, { nombre: f("nombre").value.trim(), whatsapp: limpiarTel(f("whatsapp").value), ciudad: f("ciudad").value.trim(), permiso: true });
+        if (S.r.origen !== "reel") S.r.reel = reelURL;
+        guardar(); ir(2, 0);
+      };
+    },
+    2() {
+      const q = HISTORIA[S.sub], cont = document.getElementById("ops"), seg = document.getElementById("seguir2"), nota = document.getElementById("nota");
+      const siguiente = () => { if (nota) S.r[q.nota] = nota.value.trim() || null; guardar(); S.sub < HISTORIA.length - 1 ? ir(2, S.sub + 1) : (S.dolorIdx = 1, ir(3)); };
+      cont.querySelectorAll(".op").forEach((b) => (b.onclick = () => {
+        const x = b.dataset.v;
+        if (q.tipo === "varios") {
+          let arr = S.r[q.campo] || [];
+          if (x === "ninguno" || x === "poco") arr = arr.includes(x) ? [] : [x];
+          else arr = (arr.includes(x) ? arr.filter((y) => y !== x) : [...arr.filter((y) => y !== "ninguno" && y !== "poco"), x]);
+          S.r[q.campo] = arr; cont.querySelectorAll(".op").forEach((o) => o.setAttribute("aria-pressed", arr.includes(o.dataset.v)));
+          seg.disabled = !arr.length; recordar();
+        } else {
+          S.r[q.campo] = x; cont.querySelectorAll(".op").forEach((o) => o.setAttribute("aria-pressed", o === b)); recordar();
+          if (q.nota) { const caja = document.getElementById("caja-nota"); caja.hidden = !(!q.notaSi || q.notaSi.includes(x)); seg.disabled = false; }
+          else setTimeout(siguiente, 280);
+        }
+      }));
+      if (seg) seg.onclick = siguiente;
+    },
+    3() {
+      const n = S.dolorIdx, d = DOLORES[n], v = S.r.dolores[n];
+      const h = new Hebra(document.getElementById("hebra"), { estado: d.hebra, intensidad: v === undefined ? 0.75 : NIVEL[v] }); hebras.push(h);
+      document.getElementById("frec").querySelectorAll(".op").forEach((b) => (b.onclick = () => {
+        const x = +b.dataset.v; S.r.dolores[n] = x; recordar(); h.set({ intensidad: NIVEL[x] });
+        document.getElementById("frec").querySelectorAll(".op").forEach((o) => o.setAttribute("aria-pressed", o === b));
+        document.getElementById("dato-caja").innerHTML = dato(d); document.getElementById("seguir3").disabled = false;
+      }));
+      document.getElementById("seguir3").onclick = () => { if (n < 7) { S.dolorIdx = n + 1; ir(3); } else { guardar(); ir(4); } };
+    },
+    4() {
+      hebras.push(new Hebra(document.getElementById("hebra"), { estado: "revisando" }));
+      const frases = ["Mirando tu forma de cabello…", "Sumando tus 7 dolores…", "Buscando lo que más te ayuda…"], p = document.getElementById("frase-an");
+      let i = 0; const iv = setInterval(() => { i++; if (p && i < frases.length) p.textContent = frases[i]; }, 1000);
+      const dx = diagnosticar(S.r);
+      guardar({ dolor_principal: dx.principal, tipo: dx.tipo, paquete: dx.paquete, termino: true });
+      setTimeout(() => { clearInterval(iv); if (S.paso === 4) ir(5); }, 3000);
+    },
+    5() {
+      const dx = diagnosticar(S.r);
+      hebras.push(new Hebra(document.getElementById("hebra"), { estado: dx.principal ? DOLORES[dx.principal].hebra : "sano", intensidad: dx.principal ? 0.9 : 0, hebras: 22 }));
+      requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".riel i").forEach((i) => (i.style.width = i.dataset.w + "%")), 60));
+      const t = document.getElementById("tarea"); t.onchange = () => { S.tareaLista = t.checked; t.closest(".tarea").classList.toggle("lista", t.checked); recordar(); };
+    },
+    7() {
+      document.getElementById("wa").addEventListener("click", () => { S.pidio = true; recordar(); guardar({ pidio_resultado: true }); document.getElementById("ok").hidden = false; });
+    },
+  };
+  // si quedó a mitad del análisis, vuelve a empezarlo
+  pintar();
+})();
+</script>
+</body>
+</html>

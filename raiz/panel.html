@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Embudo Raíz · Prospecting People</title>
+<meta name="theme-color" content="#0b0710">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Línea gráfica de Prospecting People: rojo #FF0302 + morado #7903FF (acento breve), fondo casi negro,
+     Space Grotesk + Inter, colores sólidos (sin degradados). Logo: solo la palabra en blanco o @prospecting_people (nunca el neón). */
+  :root { --negro: #0b0710; --panel: #15101d; --panel2: #1d1628; --linea: #2c2338; --blanco: #ffffff; --suave: #a79fb4; --tenue: #6f6680;
+    --rojo: #FF0302; --morado: #7903FF; --rojo-bajo: rgba(255,3,2,.14); --morado-bajo: rgba(121,3,255,.2); --radio: 18px;
+    --titulo: "Space Grotesk", "Segoe UI", Arial, sans-serif; --texto: Inter, "Segoe UI", Arial, sans-serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--negro); color: var(--blanco); font-family: var(--texto); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  .app { max-width: 1080px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02em; margin: 0; line-height: 1; }
+  h2 { font-size: 26px; } h3 { font-size: 19px; }
+  .ojo { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); font-weight: 600; }
+  .marca-pp { font-family: var(--titulo); font-weight: 700; font-size: 19px; letter-spacing: .01em; text-transform: uppercase; line-height: 1; }
+  .marca-pp small { display: block; font-family: var(--texto); font-size: 11px; letter-spacing: .04em; color: var(--suave); margin-top: 3px; text-transform: none; }
+  .barra-sup { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--linea); }
+  .der { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .rango { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--linea); border-radius: 999px; padding: 4px; }
+  .rango button { border: 0; background: none; border-radius: 999px; padding: 7px 12px; font-weight: 600; font-size: 13px; color: var(--suave); cursor: pointer; }
+  .rango button[aria-pressed="true"] { background: var(--blanco); color: var(--negro); }
+  .enlace { background: none; border: 0; color: var(--suave); font-weight: 600; cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
+  .volver { background: none; border: 0; color: var(--blanco); font-weight: 600; cursor: pointer; padding: 6px 0; display: inline-flex; gap: 6px; align-items: center; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--morado); outline-offset: 2px; }
+
+  .titular { margin: 26px 0 6px; }
+  .titular h1 { font-size: clamp(38px, 9vw, 68px); }
+  .titular h1 span { color: var(--rojo); }
+  .titular p { color: var(--suave); margin: 8px 0 0; max-width: 60ch; }
+
+  /* totales */
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+  @media (min-width: 820px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: var(--panel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px 16px 12px; min-width: 0; position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--rojo); }
+  .kpi:nth-child(even)::before { background: var(--morado); }
+  .kpi svg { color: var(--rojo); } .kpi:nth-child(even) svg { color: #a35bff; }
+  .kpi .n { font-family: var(--titulo); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.03em; font-size: clamp(38px, 10vw, 54px); line-height: 1; margin-top: 8px; }
+  .kpi .l { font-size: 13px; color: var(--suave); }
+  .kpi svg { display: block; width: 100%; height: 34px; margin-top: 8px; }
+
+  /* embudo */
+  .caja { background: var(--panel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px; margin-top: 16px; min-width: 0; }
+  .caja .nota { color: var(--tenue); font-size: 12.5px; margin: 4px 0 0; }
+  .embudo { margin-top: 16px; display: grid; gap: 6px; }
+  .tramo { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; align-items: center; }
+  .tramo .et { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+  .tramo .et b { font-family: var(--titulo); font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .tramo .barra { height: 30px; border-radius: 9px; background: var(--panel2); position: relative; overflow: hidden; }
+  .tramo .barra i { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 9px; background: var(--rojo); transition: width .9s cubic-bezier(.3,.7,.2,1); }
+  .tramo .pct { text-align: right; align-self: end; font-family: var(--titulo); font-weight: 700; font-size: 19px; color: var(--suave); }
+  .tramo .pct small { display: block; font-family: var(--texto); font-size: 10.5px; color: var(--tenue); }
+  .tramo.g1 .barra i { background: var(--morado); } .grupo.g1 { color: #a35bff; }
+  .grupo { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--rojo); font-weight: 700; margin: 12px 0 2px; }
+
+  /* sectores */
+  .sectores { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  @media (min-width: 640px) { .sectores { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .sectores { grid-template-columns: repeat(3, 1fr); } }
+  .sector { background: var(--panel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; min-width: 0; }
+  .sector .cab { display: flex; gap: 12px; align-items: center; }
+  .sector .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--panel2); flex: none; }
+  .sector .ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .sector.activo .ico { background: var(--rojo); }
+  .sector.activo { border-color: rgba(255,3,2,.45); }
+  .sector h3 { font-size: 20px; }
+  .sector .cab small { display: block; color: var(--suave); font-size: 12.5px; }
+  .sector.bloq { opacity: .5; border-style: dashed; }
+  .sector.bloq .cab small { color: var(--tenue); }
+  .marcas { display: grid; gap: 8px; margin-top: 12px; }
+  .marca { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 10px; align-items: center; width: 100%; text-align: left; border: 1px solid var(--linea); background: var(--panel2); border-radius: 14px; padding: 12px 14px; cursor: default; }
+  .marca.conectada { cursor: pointer; border-color: transparent; background: var(--panel2); border: 1.5px solid var(--morado); box-shadow: inset 4px 0 0 var(--rojo); }
+  .marca.conectada:hover { background: var(--morado-bajo); }
+  .marca.conectada:hover { transform: translateY(-1px); }
+  .marca b { display: block; font-size: 15px; }
+  .marca small { display: block; color: var(--suave); font-size: 12px; }
+  .marca .mini { display: flex; gap: 12px; margin-top: 8px; }
+  .marca .mini span { font-size: 11.5px; color: var(--suave); }
+  .marca .mini b { font-family: var(--titulo); font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--blanco); line-height: 1; }
+  .etq { font-size: 11px; font-weight: 700; letter-spacing: .04em; border-radius: 999px; padding: 4px 9px; white-space: nowrap; background: var(--linea); color: var(--suave); }
+  .etq.vivo { background: rgba(255,3,2,.16); color: #ff6a69; }
+  .flecha { font-family: var(--titulo); font-size: 22px; font-weight: 700; color: var(--rojo); }
+
+  /* marca: detalle */
+  .rejilla { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  @media (min-width: 820px) { .rejilla { grid-template-columns: 1fr 1fr; } }
+  .rejilla .caja { margin-top: 0; }
+  .hbar { display: grid; grid-template-columns: 112px minmax(0, 1fr) 34px; gap: 10px; align-items: center; margin-top: 10px; font-size: 13.5px; }
+  .hbar > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbar .r { height: 14px; border-radius: 999px; background: var(--panel2); overflow: hidden; }
+  .hbar .r i { display: block; height: 100%; border-radius: 999px; background: #4a3f5c; }
+  .hbar.top .r i { background: var(--rojo); }
+  .hbar > span:last-child { text-align: right; font-family: var(--titulo); font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .semanas { display: flex; align-items: end; gap: 8px; height: 170px; margin-top: 14px; overflow-x: auto; padding-bottom: 2px; }
+  .semana { flex: 1 0 36px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: end; font-size: 11px; color: var(--suave); }
+  .semana .col { width: 100%; display: flex; gap: 3px; align-items: end; justify-content: center; height: 130px; }
+  .semana .col i { width: 40%; border-radius: 6px 6px 0 0; background: var(--morado); min-height: 2px; }
+  .semana .col i.d { background: var(--rojo); }
+  .leyenda { display: flex; gap: 14px; font-size: 12px; color: var(--suave); margin-top: 8px; }
+  .leyenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--morado); }
+  .leyenda span.d::before { background: var(--rojo); }
+  .folleto { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-top: 12px; }
+  .campo { display: grid; gap: 6px; flex: 1 1 150px; }
+  .campo label { font-size: 12.5px; font-weight: 600; color: var(--suave); }
+  .campo input { width: 100%; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 13px; background: var(--panel2); font-size: 16px; }
+  .campo input:focus { border-color: var(--morado); outline: none; }
+  .btn { appearance: none; border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px; cursor: pointer; background: var(--rojo); color: #fff; min-height: 48px; }
+  .btn.ancho { width: 100%; }
+  .ok { color: var(--suave); font-size: 13px; margin-top: 8px; }
+  .vacio { color: var(--tenue); font-size: 13.5px; margin-top: 10px; }
+
+  .entrar { max-width: 380px; margin: 12vh auto 0; }
+  .entrar form { margin-top: 22px; display: grid; gap: 14px; }
+  .entrar .error { color: #ff6a69; font-size: 14px; }
+  .demo-aviso { position: fixed; left: 0; right: 0; bottom: 0; background: #2a1f00; color: #ffd66b; text-align: center; font-size: 12.5px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); z-index: 20; }
+  body.con-demo .app { padding-bottom: 90px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+<div class="demo-aviso" id="demo" hidden>Modo demo: cifras de ejemplo para probar. Nada de esto es real.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/contenido.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/sectores.js"></script>
+<script>
+(async function () {
+  const { DOLORES } = RAIZ, D = RAIZ_DATOS, SECTORES = RAIZ_SECTORES, $ = (id) => document.getElementById(id), app = $("app");
+  if (D.DEMO) { $("demo").hidden = false; document.body.classList.add("con-demo"); }
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const num = (n) => Math.round(n || 0).toLocaleString("es-CO");
+  const ICON = {
+    belleza: '<path d="M12 3c-3 4-5 6.5-5 9.5a5 5 0 0 0 10 0C17 9.5 15 7 12 3Z"/><path d="M10 14a2 2 0 0 0 2 2"/>',
+    salud: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    filosofia: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6V5Z"/>',
+    fitness: '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
+    moda: '<path d="M9 4l3 2 3-2 5 3-2 4-2-1v10H8V10l-2 1-2-4 5-3Z"/>',
+    gastronomia: '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/>',
+    educacion: '<path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+    hogar: '<path d="M4 11l8-7 8 7v9H4v-9Z"/><path d="M10 20v-5h4v5"/>',
+    mascotas: '<circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="5" cy="13" r="1.6"/><circle cx="19" cy="13" r="1.6"/><path d="M12 12c-3 0-5 3-5 5 0 1.5 1.5 2 2.5 2 1 0 1.5-.6 2.5-.6s1.5.6 2.5.6c1 0 2.5-.5 2.5-2 0-2-2-5-5-5Z"/>',
+    candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  };
+  const PASOS = [
+    ["Prospectamos", [["comentaron", "Interacciones (comentaron FOLLETO)"], ["abrieron", "Visitas al test"]]],
+    ["Segmentamos", [["dejaron_datos", "Dejaron sus datos"], ["terminaron", "Terminaron el test"], ["pidieron_resultado", "Pidieron su resultado"]]],
+    ["Contactamos", [["contactadas", "Les escribimos"], ["compraron", "Compraron"]]],
+  ];
+  let semanas = 4, datos = null;
+
+  function pantallaEntrar(err) {
+    app.innerHTML = `<section class="entrar">
+      <div class="marca-pp">PROSPECTING PEOPLE<small>@prospecting_people</small></div>
+      <h1 style="font-size:56px;margin-top:22px">Embudo Raíz</h1>
+      <p style="color:var(--suave);margin:8px 0 0">El embudo de todas nuestras marcas, por sector.</p>
+      <form id="f">
+        ${D.DEMO ? "" : `<div class="campo"><label for="em">Correo</label><input id="em" type="email" autocomplete="username" required></div>`}
+        <div class="campo"><label for="cl">Clave</label><input id="cl" type="password" autocomplete="current-password" ${D.DEMO ? 'placeholder="En demo, cualquier clave"' : "required"}></div>
+        ${err ? `<div class="error">${esc(err)}</div>` : ""}
+        <button class="btn ancho">Entrar</button>
+      </form></section>`;
+    $("f").onsubmit = async (e) => { e.preventDefault(); const r = await D.entrar($("em") ? $("em").value.trim() : "", $("cl").value); r.ok ? cargar() : pantallaEntrar(r.error); };
+  }
+
+  async function cargar() {
+    const hasta = new Date(), desde = new Date(D.lunes(hasta).getTime() - (semanas - 1) * 7 * 864e5);
+    // hoy solo Marianne66 tiene su embudo conectado a esta base; cuando haya más, cada una trae lo suyo aquí
+    try {
+      const [filas, visitas, clientas] = await Promise.all([D.embudo(desde, hasta), D.visitasPorReel(desde), D.clientas()]);
+      datos = { desde, porMarca: { marianne66: { filas, visitas, clientas: clientas.filter((c) => Date.parse(c.creado) >= +desde) } } };
+    } catch (e) {
+      app.innerHTML = `<section class="entrar"><div class="marca-pp">PROSPECTING PEOPLE</div><h2 style="margin-top:22px">Este panel es solo para la agencia</h2><p style="color:var(--suave)">Tu usuario no tiene permiso de agencia, o no hubo conexión.</p><button class="btn" id="salir">Salir</button></section>`;
+      $("salir").onclick = async () => { await D.salir(); pantallaEntrar(); }; return;
+    }
+    ruta();
+  }
+  const marcas = () => SECTORES.flatMap((s) => s.marcas.map((m) => ({ ...m, sector: s })));
+  function ruta() {
+    const m = marcas().find((x) => "#" + x.id === location.hash && x.conectada);
+    m ? pintarMarca(m) : pintarInicio();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", () => datos && ruta());
+
+  // ---------- piezas gráficas ----------
+  const suma = (filas, k) => filas.reduce((s, f) => s + (+f[k] || 0), 0);
+  const juntar = (lista) => { // suma semana a semana las filas de varias marcas
+    const m = {}; lista.forEach((filas) => filas.forEach((f) => { const k = String(f.semana).slice(0, 10); m[k] = m[k] || { semana: k }; Object.keys(f).forEach((c) => { if (c !== "semana") m[k][c] = (m[k][c] || 0) + (+f[c] || 0); }); }));
+    return Object.values(m).sort((a, b) => a.semana.localeCompare(b.semana));
+  };
+  function linea(valores) {
+    const w = 200, h = 34, max = Math.max(1, ...valores), paso = valores.length > 1 ? w / (valores.length - 1) : w;
+    const pts = valores.map((v, i) => [i * paso, h - 3 - (v / max) * (h - 8)]);
+    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+        return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+      <path d="${d} L${w} ${h} L0 ${h} Z" fill="currentColor" opacity=".16"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+  }
+  function kpis(filas) {
+    return `<div class="kpis">${[["abrieron", "Visitas al test"], ["comentaron", "Interacciones"], ["dejaron_datos", "Personas con datos"], ["compraron", "Compras"]]
+      .map(([k, t]) => `<div class="kpi"><div class="l">${t}</div><div class="n">${num(suma(filas, k))}</div>${linea(filas.map((f) => +f[k] || 0))}</div>`).join("")}</div>`;
+  }
+  function embudo(filas) {
+    const tope = Math.max(1, ...PASOS.flatMap(([, ps]) => ps.map(([k]) => suma(filas, k))));
+    let previo = null;
+    return `<div class="embudo">${PASOS.map(([g, ps], gi) => `<div class="grupo g${gi % 2}">${g}</div>` + ps.map(([k, t]) => {
+      const v = suma(filas, k), w = Math.max(v ? 8 : 0, Math.round((v / tope) * 100)), pct = previo ? Math.round((v / previo) * 100) + "%" : "";
+      previo = v || previo;
+      return `<div class="tramo g${gi % 2}"><div style="min-width:0"><div class="et"><span>${t}</span><b>${num(v)}</b></div><div class="barra"><i style="width:${w}%"></i></div></div><div class="pct">${pct}${pct ? "<small>del paso anterior</small>" : ""}</div></div>`;
+    }).join("")).join("")}</div>`;
+  }
+  const cabecera = (izq) => `<div class="barra-sup">${izq}<div class="der"><div class="rango">${[4, 8, 12].map((n) => `<button data-s="${n}" aria-pressed="${semanas === n}">${n} sem</button>`).join("")}</div><button class="enlace" id="salir">Salir</button></div></div>`;
+  function ligarCabecera() {
+    $("salir").onclick = async () => { await D.salir(); location.hash = ""; pantallaEntrar(); };
+    app.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { semanas = +b.dataset.s; cargar(); }));
+  }
+  const desdeTxt = () => datos.desde.toLocaleDateString("es-CO", { day: "numeric", month: "long" });
+
+  // ---------- inicio: totales + sectores ----------
+  function pintarInicio() {
+    const conectadas = marcas().filter((m) => m.conectada && datos.porMarca[m.id]);
+    const filas = juntar(conectadas.map((m) => datos.porMarca[m.id].filas));
+    const activos = SECTORES.filter((s) => s.marcas.length), bloq = SECTORES.filter((s) => !s.marcas.length);
+    app.innerHTML = cabecera(`<div class="marca-pp">PROSPECTING PEOPLE<small>@prospecting_people</small></div>`) + `
+      <div class="titular"><div class="ojo">Embudo Raíz · últimas ${semanas} semanas</div><h1>Todo el <span>embudo</span></h1>
+        <p>Desde el lunes ${desdeTxt()}. Suma las marcas con embudo conectado (${conectadas.length === 1 ? "hoy: " + esc(conectadas[0].nombre) : conectadas.length + " marcas"}). Toca una marca para ver su detalle.</p></div>
+      ${kpis(filas)}
+      <div class="caja"><h3>Del comentario a la compra</h3><p class="nota">El % compara cada paso con el anterior.</p>${embudo(filas)}</div>
+      <div style="margin-top:30px"><div class="ojo">Por sector</div><h2 style="margin-top:4px">${activos.length} sectores activos · ${bloq.length} por desbloquear</h2></div>
+      <div class="sectores">${activos.map(sectorHTML).join("")}${bloq.map(sectorHTML).join("")}</div>`;
+    ligarCabecera();
+    app.querySelectorAll("[data-marca]").forEach((b) => (b.onclick = () => { location.hash = b.dataset.marca; }));
+  }
+  function sectorHTML(s) {
+    if (!s.marcas.length) return `<div class="sector bloq" aria-label="${esc(s.nombre)}: bloqueado"><div class="cab"><span class="ico"><svg viewBox="0 0 24 24">${ICON.candado}</svg></span><div><h3>${esc(s.nombre)}</h3><small>Bloqueado: se abre cuando entre una marca de este sector</small></div></div></div>`;
+    return `<div class="sector activo"><div class="cab"><span class="ico"><svg viewBox="0 0 24 24">${ICON[s.icono] || ""}</svg></span><div><h3>${esc(s.nombre)}</h3><small>${s.marcas.length === 1 ? "1 marca" : s.marcas.length + " marcas"}</small></div></div>
+      <div class="marcas">${s.marcas.map((m) => {
+        const d = m.conectada && datos.porMarca[m.id];
+        if (!d) return `<div class="marca"><div><b>${esc(m.nombre)}</b><small>${esc(m.ig || m.quien)}</small></div><span class="etq">${esc(m.estado || "Sin datos")}</span></div>`;
+        return `<button class="marca conectada" data-marca="${esc(m.id)}"><div><b>${esc(m.nombre)}</b><small>${esc(m.ig)} · <span class="etq vivo">En vivo</span></small>
+          <div class="mini">${[["abrieron", "visitas"], ["dejaron_datos", "con datos"], ["compraron", "compras"]].map(([k, t]) => `<span><b>${num(suma(d.filas, k))}</b> ${t}</span>`).join("")}</div></div><span class="flecha" aria-hidden="true">›</span></button>`;
+      }).join("")}</div></div>`;
+  }
+
+  // ---------- detalle de una marca ----------
+  function pintarMarca(m) {
+    const { filas, visitas, clientas } = datos.porMarca[m.id];
+    const porReel = {}, vistas = new Set();
+    visitas.forEach((v) => { if (vistas.has(v.sesion)) return; vistas.add(v.sesion); const k = v.reel || "Sin reel"; porReel[k] = (porReel[k] || 0) + 1; });
+    const reels = Object.entries(porReel).sort((a, b) => b[1] - a[1]), topR = Math.max(1, ...reels.map((r) => r[1]));
+    const porDolor = {}; clientas.forEach((c) => { if (c.dolor_principal) porDolor[c.dolor_principal] = (porDolor[c.dolor_principal] || 0) + 1; });
+    const dolores = [1, 2, 3, 4, 5, 6, 7].map((n) => [n, porDolor[n] || 0]).sort((a, b) => b[1] - a[1]), topD = Math.max(1, ...dolores.map((d) => d[1]));
+    const semActual = D.iso(D.lunes(new Date())), filaActual = filas.find((f) => String(f.semana).slice(0, 10) === semActual);
+    const topSem = Math.max(1, ...filas.map((f) => Math.max(+f.abrieron || 0, +f.dejaron_datos || 0)));
+    app.innerHTML = cabecera(`<div><button class="volver" id="volver">‹ Todas las marcas</button><div class="ojo" style="margin-top:4px">${esc(m.sector.nombre)}</div></div>`) + `
+      <div class="titular"><div class="ojo">${esc(m.ig)} · ${esc(m.quien)}</div><h1>${esc(m.nombre)}</h1><p>Desde el lunes ${desdeTxt()}.</p></div>
+      ${kpis(filas)}
+      <div class="caja"><h3>Del comentario a la compra</h3><p class="nota">El % compara cada paso con el anterior.</p>${embudo(filas)}</div>
+      <div class="caja"><h3>Interacciones de esta semana</h3>
+        <p class="nota">La página no puede contar los comentarios FOLLETO de Instagram: anótalos aquí cada semana (se pueden corregir).</p>
+        <form class="folleto" id="ff"><div class="campo"><label for="sem">Semana (lunes)</label><input id="sem" type="date" value="${semActual}" step="7"></div>
+          <div class="campo"><label for="num">Comentaron</label><input id="num" type="number" min="0" max="100000" inputmode="numeric" value="${filaActual ? +filaActual.comentaron || 0 : 0}"></div>
+          <button class="btn">Guardar</button></form>
+        <p class="ok" id="ok-f" hidden></p></div>
+      <div class="rejilla">
+        <div class="caja"><h3>De qué reel llegan</h3><p class="nota">Visitas únicas, por la etiqueta ?r= del link.</p>
+          ${reels.length ? reels.map(([r, n], i) => `<div class="hbar ${i === 0 ? "top" : ""}"><span>${esc(r)}</span><span class="r"><i style="width:${Math.round((n / topR) * 100)}%"></i></span><span>${n}</span></div>`).join("") : `<p class="vacio">Aún no hay visitas.</p>`}</div>
+        <div class="caja"><h3>Dolor más frecuente</h3><p class="nota">Dolor principal de las que terminaron el test.</p>
+          ${dolores.map(([n, v], i) => `<div class="hbar ${i === 0 && v ? "top" : ""}"><span>${DOLORES[n].corto}</span><span class="r"><i style="width:${Math.round((v / topD) * 100)}%"></i></span><span>${v}</span></div>`).join("")}</div>
+      </div>
+      <div class="caja"><h3>Llegadas por semana</h3>
+        <div class="semanas">${filas.map((f) => `<div class="semana"><div class="col"><i style="height:${Math.round(((+f.abrieron || 0) / topSem) * 100)}%" title="Visitas: ${+f.abrieron || 0}"></i><i class="d" style="height:${Math.round(((+f.dejaron_datos || 0) / topSem) * 100)}%" title="Con datos: ${+f.dejaron_datos || 0}"></i></div>${new Date(String(f.semana).slice(0, 10) + "T12:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" })}</div>`).join("")}</div>
+        <div class="leyenda"><span>Visitas</span><span class="d">Dejaron datos</span></div></div>`;
+    ligarCabecera();
+    $("volver").onclick = () => { location.hash = ""; };
+    $("ff").onsubmit = async (e) => {
+      e.preventDefault();
+      const sem = D.iso(D.lunes(new Date($("sem").value + "T12:00"))), n = Math.max(0, Math.min(100000, parseInt($("num").value, 10) || 0)), ok = $("ok-f");
+      try { await D.guardarFolleto(sem, n); ok.textContent = `Guardado: ${n} comentarios la semana del ${sem}.`; ok.hidden = false; setTimeout(cargar, 900); }
+      catch (err) { ok.textContent = "No se pudo guardar."; ok.hidden = false; }
+    };
+  }
+
+  (await D.sesion()) ? cargar() : pantallaEntrar();
+})();
+</script>
+</body>
+</html>
