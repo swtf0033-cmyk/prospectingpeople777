@@ -488,7 +488,6 @@
 <div id="intensidadOverlay"></div>
 <div class="topbar">
   <div class="brand">Prospecting <span class="p-adn">People</span></div>
-  <div class="badge">Prueba de rumbo — constelaciones (VEGA·LYRA·KROMA·SOL·CIRO)</div>
 </div>
 <div id="cargandoTxt">Cargando<span class="puntos">...</span></div>
 <!-- Pedido de Sebas: "música con ElevenLabs que acompañe esa tensión que
@@ -823,9 +822,9 @@
     marca_tipo: { key: "marca_tipo", label: "¿Es una persona, un producto o un servicio?", sub: "Ej: si vendes cursos tuyos, eres 'persona'; si vendes algo físico, 'producto'.", tipo: "single", requerido: true,
       opciones: [{ l: "Persona / marca personal" }, { l: "Producto" }, { l: "Servicio" }] },
     cliente_quien: { key: "cliente_quien", label: "¿Quién te compra más?", sub: "No hace falta exactitud, solo quién compra más hoy.", tipo: "single", requerido: true,
-      opciones: [{ l: "Mujeres" }, { l: "Hombres" }, { l: "Familias" }, { l: "Empresas" }, { l: "No lo sé todavía" }] },
+      opciones: [{ l: "Mujeres" }, { l: "Hombres" }, { l: "Familias" }, { l: "Empresas" }, { l: "No lo sé todavía" }, { l: "Todavía no tengo clientes" }] },
     contenido_redes: { key: "contenido_redes", label: "¿En qué redes estás?", sub: "Marca todas las que ya usas, aunque publiques poco.", tipo: "multi", requerido: true,
-      opciones: [{ l: "Instagram" }, { l: "TikTok" }, { l: "Facebook" }, { l: "YouTube" }, { l: "WhatsApp Business" }] },
+      opciones: [{ l: "Instagram" }, { l: "TikTok" }, { l: "Facebook" }, { l: "YouTube" }, { l: "WhatsApp Business" }, { l: "Ninguna todavía", sola: true }] },
     identidad: { key: "identidad", label: "¿Tu marca ya tiene logo, colores y forma de hablar definidos?", sub: "Eso ayuda a que te reconozcan de un vistazo entre muchas otras cuentas.", tipo: "single", requerido: true, scored: true,
       opciones: [{ l: "Sí, todo definido", pts: 15 }, { l: "Logo y colores, pero no la forma de hablar", pts: 10 }, { l: "Algo tengo, pero falta definirlo", pts: 5 }, { l: "Todavía no tengo nada", pts: 0 }] },
     marca_personalidad: { key: "marca_personalidad", label: "¿Qué personalidad tiene tu marca?", sub: "Ej: una marca 'Premium' no habla igual que una 'Divertida'.", tipo: "single", requerido: true,
@@ -833,17 +832,17 @@
     contenido_material: { key: "contenido_material", label: "¿Tienes fotos y videos propios para publicar?", sub: "Fotos y videos propios, no de internet.", tipo: "single", requerido: true, scored: true,
       opciones: [{ l: "Sí, buena cantidad", pts: 15 }, { l: "Algunas, pero pocas", pts: 7 }, { l: "No tengo nada todavía", pts: 0 }] },
     contenido_frecuencia: { key: "contenido_frecuencia", label: "¿Cada cuánto publicas?", sub: "Cuenta lo que de verdad publicaste el último mes, no el plan ideal.", tipo: "single", requerido: true, scored: true,
-      opciones: [{ l: "4 o más por semana", pts: 15 }, { l: "1 a 3 por semana", pts: 10 }, { l: "Casi nunca", pts: 5 }, { l: "No tengo cuenta", pts: 0 }] },
+      opciones: [{ l: "4 o más por semana", pts: 15 }, { l: "1 a 3 por semana", pts: 10 }, { l: "Casi nunca", pts: 5 }, { l: "Nunca he publicado", pts: 0 }, { l: "No tengo cuenta", pts: 0 }] },
     ventas_canal: { key: "ventas_canal", label: "¿Por dónde te llegan las ventas?", sub: "Elige hasta 2 · por dónde te escribe o compra la gente hoy.", tipo: "multi", requerido: true, maxSelect: 2,
-      opciones: [{ l: "Mensajes de Instagram" }, { l: "WhatsApp" }, { l: "Tienda online" }, { l: "Local físico" }, { l: "Recomendación" }] },
+      opciones: [{ l: "Mensajes de Instagram" }, { l: "WhatsApp" }, { l: "Tienda online" }, { l: "Local físico" }, { l: "Recomendación" }, { l: "Todavía no vendo", sola: true }] },
     meta_90dias: { key: "meta_90dias", label: "¿Cuál es tu meta en los próximos 90 días?", sub: "Lo que más te gustaría lograr en los próximos 3 meses.", tipo: "single", requerido: true,
       opciones: [{ l: "Que me conozcan" }, { l: "Primeros clientes" }, { l: "Vender más a quien ya me sigue" }, { l: "Lanzar algo nuevo" }, { l: "Ordenar mi marca" }] },
     cliente_freno: { key: "cliente_freno", label: "¿Qué frena a tu cliente para comprarte?", sub: "Elige hasta 2 · lo que más escuchas cuando alguien duda en comprar.", tipo: "multi", requerido: true, maxSelect: 2,
-      opciones: [{ l: "Precio" }, { l: "No confía" }, { l: "No me conoce" }, { l: "No entiende el beneficio" }, { l: "Lo deja para después" }] },
+      opciones: [{ l: "Precio" }, { l: "No confía" }, { l: "No me conoce" }, { l: "No entiende el beneficio" }, { l: "Lo deja para después" }, { l: "Todavía no tengo clientes", sola: true }] },
     ventas_capacidad: { key: "ventas_capacidad", label: "Si mañana te llega el doble de clientes, ¿podrías atenderlos?", sub: "Ej: si vendes servicios, piensa en citas o cupos; si vendes producto, en inventario.", tipo: "single", requerido: true, scored: true,
-      opciones: [{ l: "Sí, sin problema", pts: 15 }, { l: "Con algo de esfuerzo, sí", pts: 7 }, { l: "No, me desbordaría", pts: 0 }] },
+      opciones: [{ l: "Sí, sin problema", pts: 15 }, { l: "Con algo de esfuerzo, sí", pts: 7 }, { l: "No, me desbordaría", pts: 0 }, { l: "Todavía no tengo clientes", pts: 0 }] },
     meta_inversion: { key: "meta_inversion", label: "¿Cuánto podrías invertir al mes en tu marca?", sub: "Una cifra aproximada nos ayuda a armar un plan realista.", tipo: "single", requerido: true,
-      opciones: [{ v: "menos_500", l: "Menos de 500 mil" }, { v: "500_1.5", l: "500 mil a 1.5 millones" }, { v: "1.5_3", l: "1.5 a 3 millones" }, { v: "mas_3", l: "Más de 3 millones" }, { v: "en_llamada", l: "Prefiero verlo en la llamada" }] },
+      opciones: [{ v: "menos_500", l: "Menos de 500 mil" }, { v: "500_1.5", l: "500 mil a 1.5 millones" }, { v: "1.5_3", l: "1.5 a 3 millones" }, { v: "mas_3", l: "Más de 3 millones" }, { v: "en_llamada", l: "Prefiero verlo en la llamada" }, { v: "sin_presupuesto", l: "Por ahora no tengo presupuesto" }] },
     meta_cuando: { key: "meta_cuando", label: "¿Cuándo te gustaría empezar?", sub: "Útil para planear, no afecta el puntaje.", tipo: "single", requerido: true,
       opciones: [{ v: "ya", l: "Ya mismo" }, { v: "este_mes", l: "Este mes" }, { v: "1_3m", l: "En 1 a 3 meses" }, { v: "explorando", l: "Todavía explorando" }] },
     // Pedido de Sebas (19 dic, tras probar v2): solo se publica si siempre se
@@ -858,13 +857,13 @@
     d_sentir: { key: "d_sentir", label: "¿Qué te gustaría que sintiera la gente al ver tu marca?", sub: "Desde ahí se escogen colores, letras y forma de hablar.", tipo: "single", requerido: true,
       opciones: [{ l: "Confianza" }, { l: "Alegría" }, { l: "Lujo" }, { l: "Cercanía" }, { l: "No lo sé todavía" }] },
     d_freno_grabar: { key: "d_freno_grabar", label: "¿Qué te frena para grabar o tomar fotos?", sub: "Casi siempre tiene solución sencilla; queremos saber cuál es la tuya.", tipo: "single", requerido: true,
-      opciones: [{ l: "Me da pena salir en cámara" }, { l: "No sé qué mostrar" }, { l: "No tengo tiempo" }, { l: "No tengo buena luz o celular" }] },
+      opciones: [{ l: "Me da pena salir en cámara" }, { l: "No sé qué mostrar" }, { l: "No tengo tiempo" }, { l: "No tengo buena luz o celular" }, { l: "Nada, ya grabo" }] },
     d_frase: { key: "d_frase", label: "¿Con cuál frase te identificas más?", sub: "Elige la que más se parezca a cómo le hablas a tus clientes.", tipo: "single", requerido: true,
       opciones: [{ l: "Te explico todo con calma" }, { l: "Te digo lo que funciona, sin rodeos" }, { l: "Lo hacemos divertido" }, { l: "Te doy algo especial" }] },
     d_caro: { key: "d_caro", label: "Cuando te dicen \"está caro\", ¿qué haces?", sub: "Así vemos si hay que trabajar el precio o el valor que se ve.", tipo: "single", requerido: true,
-      opciones: [{ l: "Bajo el precio" }, { l: "Explico lo que incluye" }, { l: "Dejo de responder" }, { l: "Ofrezco pagar por partes" }] },
+      opciones: [{ l: "Bajo el precio" }, { l: "Explico lo que incluye" }, { l: "Dejo de responder" }, { l: "Ofrezco pagar por partes" }, { l: "Nunca me lo han dicho" }] },
     d_desborde: { key: "d_desborde", label: "¿Qué te desbordaría primero?", sub: "Ahí es donde hay que ordenar antes de traer más clientes.", tipo: "single", requerido: true,
-      opciones: [{ l: "Responder mensajes" }, { l: "Producir o entregar" }, { l: "Llevar las cuentas" }, { l: "Todo a la vez" }] },
+      opciones: [{ l: "Responder mensajes" }, { l: "Producir o entregar" }, { l: "Llevar las cuentas" }, { l: "Todo a la vez" }, { l: "Nada, estaría listo" }] },
     correo: { key: "correo", label: "¿Cuál es tu correo?", sub: "Para enviarte tu diagnóstico y tu PDF — sin esto no podemos contactarte.", tipo: "texto", requerido: true, formato: "email", placeholder: "tucorreo@ejemplo.com" }
   };
 
@@ -1325,6 +1324,10 @@
           if (pregunta.tipo === "multi") {
             var idx = seleccionadas.indexOf(v);
             if (idx === -1) {
+              // 25 dic (Sebas): opciones "Nunca/No tengo" (sola: true) no se combinan con otras
+              var solas = pregunta.opciones.filter(function (o) { return o.sola; }).map(function (o) { return o.v || o.l; });
+              if (op.sola) seleccionadas.length = 0;
+              else for (var si = seleccionadas.length - 1; si >= 0; si--) if (solas.indexOf(seleccionadas[si]) !== -1) seleccionadas.splice(si, 1);
               // Árbol de ramas (ventas_canal, cliente_freno): algunas
               // preguntas multi reales traen maxSelect — ignorar el click si
               // ya se llegó al tope, en vez de permitir seleccionar de más.
@@ -1333,7 +1336,7 @@
             } else {
               seleccionadas.splice(idx, 1);
             }
-            pill.classList.toggle("selected");
+            Array.prototype.forEach.call(panelOpciones.querySelectorAll(".opt"), function (el, ei) { var ov = pregunta.opciones[ei].v || pregunta.opciones[ei].l; el.classList.toggle("selected", seleccionadas.indexOf(ov) !== -1); });
             var labels = pregunta.opciones.filter(function (o) { return seleccionadas.indexOf(o.v || o.l) !== -1; }).map(function (o) { return o.l; });
             respuestas[pregunta.key] = { valores: seleccionadas.slice(), labels: labels };
           } else {
@@ -1424,14 +1427,14 @@
   // reintentos automáticos ni UI nueva.
   function enviarRespuestas() {
     var payload = {
-      origen: "prueba_constelacion_preview", version_cuestionario: "v4-arbol-ramas", rama: ramaActual,
+      origen: "encuesta_pp", version_cuestionario: "v4-arbol-ramas", rama: ramaActual,
       timestamp: new Date().toISOString(),
       // Campos propios de Web3Forms (docs.web3forms.com/getting-started/api-reference):
       // "subject" es el asunto real del correo; "email"/"replyto" fijan la
       // dirección de respuesta — se usa el correo que la persona dejó en la
       // encuesta para poder responderle directo desde el correo de PP.
       access_key: WEB3FORMS_ACCESS_KEY,
-      subject: "Preview constelación PP — árbol de ramas (" + ramaActual + ")"
+      subject: "Nueva evaluación de marca — Prospecting People (" + ramaActual + ")"
     };
     Object.keys(respuestas).forEach(function (k) {
       var r = respuestas[k];
