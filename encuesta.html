@@ -470,6 +470,13 @@
   .btn-entrar-circular:hover { background: rgba(255,255,255,0.22); transform: scale(1.05); }
   .btn-entrar-circular svg { width: 26px; height: 26px; margin-left: 4px; fill: #ffffff; }
   .entrar-lbl { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8A8A98; margin: 0; }
+  /* DESVÍOS (pedido de Sebas, 24 dic: "preguntas que se ramifican según la respuesta; al responder se abre
+     otro camino distinto al predeterminado, con su animación"): aviso que acompaña la estrella nueva. */
+  #avisoCamino { position: fixed; left: 50%; top: calc(18% + env(safe-area-inset-top)); transform: translate(-50%, -10px) scale(.96); z-index: 30;
+    pointer-events: none; opacity: 0; text-align: center; padding: 12px 20px 13px; border-radius: 16px; max-width: calc(100% - 40px);
+    background: rgba(10, 6, 16, .72); border: 1px solid var(--acc, #7903FF); box-shadow: 0 0 34px -6px var(--acc, #7903FF); backdrop-filter: blur(6px); }
+  #avisoCamino b { display: block; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .06em; line-height: 1.05; color: #fff; }
+  #avisoCamino span { display: block; font-size: .78rem; color: #c9c3d4; margin-top: 3px; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
 </head>
@@ -506,6 +513,7 @@
   </div>
 </div>
 
+<div id="avisoCamino" aria-live="polite"><b>Se abrió otro camino</b><span>Tu respuesta abrió una pregunta solo para tu caso</span></div>
 <div id="panelPregunta">
   <div class="eyebrow" id="panelEyebrow">—</div>
   <h2 id="panelPreguntaTexto">—</h2>
@@ -559,6 +567,7 @@
   var panelFinalDiagnostico = document.getElementById("panelFinalDiagnostico");
   var progresoTxt = document.getElementById("progresoTxt");
   var tagTxt = document.getElementById("tagTxt");
+  var avisoCamino = document.getElementById("avisoCamino");
 
   if (typeof THREE === "undefined" || typeof gsap === "undefined") {
     canvas.style.display = "none";
@@ -842,7 +851,33 @@
     // activo de cada rama (ver RAMAS) para que respuestaValida() bloquee
     // Continuar/ver resultado sin un correo con formato válido, justo antes
     // de que irAFinal() dispare enviarRespuestas().
+    // ── Preguntas de DESVÍO (24 dic): solo aparecen si la respuesta anterior abre ese camino (ver DESVIOS).
+    // No suman puntaje: sirven para entender su caso y llegan en el correo con lo demás.
+    d_compra_hoy: { key: "d_compra_hoy", label: "¿Quién te ha comprado hasta ahora?", sub: "Saber de dónde vienen tus primeras ventas nos dice por dónde empezar.", tipo: "single", requerido: true,
+      opciones: [{ l: "Amigos y familia" }, { l: "Conocidos de conocidos" }, { l: "Gente que no conozco" }, { l: "Nadie todavía" }] },
+    d_sentir: { key: "d_sentir", label: "¿Qué te gustaría que sintiera la gente al ver tu marca?", sub: "Desde ahí se escogen colores, letras y forma de hablar.", tipo: "single", requerido: true,
+      opciones: [{ l: "Confianza" }, { l: "Alegría" }, { l: "Lujo" }, { l: "Cercanía" }, { l: "No lo sé todavía" }] },
+    d_freno_grabar: { key: "d_freno_grabar", label: "¿Qué te frena para grabar o tomar fotos?", sub: "Casi siempre tiene solución sencilla; queremos saber cuál es la tuya.", tipo: "single", requerido: true,
+      opciones: [{ l: "Me da pena salir en cámara" }, { l: "No sé qué mostrar" }, { l: "No tengo tiempo" }, { l: "No tengo buena luz o celular" }] },
+    d_frase: { key: "d_frase", label: "¿Con cuál frase te identificas más?", sub: "Elige la que más se parezca a cómo le hablas a tus clientes.", tipo: "single", requerido: true,
+      opciones: [{ l: "Te explico todo con calma" }, { l: "Te digo lo que funciona, sin rodeos" }, { l: "Lo hacemos divertido" }, { l: "Te doy algo especial" }] },
+    d_caro: { key: "d_caro", label: "Cuando te dicen \"está caro\", ¿qué haces?", sub: "Así vemos si hay que trabajar el precio o el valor que se ve.", tipo: "single", requerido: true,
+      opciones: [{ l: "Bajo el precio" }, { l: "Explico lo que incluye" }, { l: "Dejo de responder" }, { l: "Ofrezco pagar por partes" }] },
+    d_desborde: { key: "d_desborde", label: "¿Qué te desbordaría primero?", sub: "Ahí es donde hay que ordenar antes de traer más clientes.", tipo: "single", requerido: true,
+      opciones: [{ l: "Responder mensajes" }, { l: "Producir o entregar" }, { l: "Llevar las cuentas" }, { l: "Todo a la vez" }] },
     correo: { key: "correo", label: "¿Cuál es tu correo?", sub: "Para enviarte tu diagnóstico y tu PDF — sin esto no podemos contactarte.", tipo: "texto", requerido: true, formato: "email", placeholder: "tucorreo@ejemplo.com" }
+  };
+
+  // DESVÍOS: qué respuesta abre qué pregunta extra. "si" recibe la respuesta guardada ({ label } o { labels }).
+  // Cubre las 3 ramas: base (cliente_quien, identidad), constancia (marca_personalidad, contenido_material)
+  // y crecimiento (cliente_freno, ventas_capacidad).
+  var DESVIOS = {
+    cliente_quien: { si: function (r) { return r.label === "No lo sé todavía"; }, abre: "d_compra_hoy" },
+    identidad: { si: function (r) { return r.label === "Todavía no tengo nada" || r.label === "Algo tengo, pero falta definirlo"; }, abre: "d_sentir" },
+    marca_personalidad: { si: function (r) { return r.label === "No lo sé todavía"; }, abre: "d_frase" },
+    contenido_material: { si: function (r) { return r.label !== "Sí, buena cantidad"; }, abre: "d_freno_grabar" },
+    cliente_freno: { si: function (r) { return (r.labels || []).indexOf("Precio") !== -1; }, abre: "d_caro" },
+    ventas_capacidad: { si: function (r) { return r.label === "No, me desbordaría"; }, abre: "d_desborde" }
   };
 
   // ── VEGA: hexágono (sigilo real: "hexágono de circuito, seis nodos") —
@@ -926,6 +961,7 @@
   // construirConstelacion) en vez de crear/destruir buffers nuevos cada vez
   // que alguien reinicia el flujo o cambia de rama.
   function configurarRama(con, activeIndices, preguntas) {
+    quitarDesvios(con);
     con.estrellas = [];
     con.nodos.forEach(function (nodo, i) {
       var at = activeIndices.indexOf(i);
@@ -937,6 +973,82 @@
       nodo.pregunta = esActiva ? preguntas[at] : null;
       if (esActiva) con.estrellas.push(nodo);
     });
+  }
+
+  // ── DESVÍOS: crea una estrella nueva FUERA del camino de la constelación, unida a la estrella actual por
+  // una línea que se dibuja sola. Se borra al reiniciar o al cambiar de rama (configurarRama → quitarDesvios).
+  var geoDesvioLinea = null;
+  function quitarDesvios(con) {
+    (con.desvios || []).forEach(function (d) {
+      gsap.killTweensOf([d.mat, d.glowMat, d.mesh.scale, d.lineaMat, d.dibujo]);
+      con.grupo.remove(d.mesh); con.grupo.remove(d.glow); con.grupo.remove(d.linea);
+      d.mat.dispose(); d.glowMat.dispose(); d.lineaMat.dispose(); d.linea.geometry.dispose();
+    });
+    con.desvios = [];
+  }
+  function crearDesvio(con, idxActual, pregunta) {
+    var desde = con.estrellas[idxActual].mesh.position;
+    var sig = con.estrellas[idxActual + 1];
+    // dirección del camino normal (hacia la siguiente estrella, o hacia afuera del centro si no hay más)
+    var dx = sig ? sig.mesh.position.x - desde.x : desde.x, dy = sig ? sig.mesh.position.y - desde.y : desde.y;
+    var L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+    // la estrella nueva sale de lado (perpendicular), hacia el lado que se aleja del centro
+    var px = -dy, py = dx; if (px * desde.x + py * desde.y < 0) { px = -px; py = -py; }
+    var n = (con.desvios || []).length;
+    var pos = new THREE.Vector3(desde.x + px * 1.15 + dx * 0.25, desde.y + py * 1.15 + dy * 0.25, desde.z + 0.35 + n * 0.05);
+    var mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+    var mesh = new THREE.Mesh(con.geoGrande, mat); mesh.position.copy(pos); mesh.scale.set(0.01, 0.01, 0.01); con.grupo.add(mesh);
+    var glowMat = new THREE.SpriteMaterial({ map: con.glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 });
+    var glow = new THREE.Sprite(glowMat); glow.position.copy(pos); glow.scale.set(1.1, 1.1, 1); con.grupo.add(glow);
+    var lgeo = new THREE.BufferGeometry().setFromPoints([desde.clone(), desde.clone()]);
+    var lineaMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+    var linea = new THREE.Line(lgeo, lineaMat); con.grupo.add(linea);
+    var d = { mesh: mesh, mat: mat, glow: glow, glowMat: glowMat, linea: linea, lineaMat: lineaMat, dibujo: { t: 0 }, origPos: { x: pos.x, y: pos.y, z: pos.z }, pregunta: pregunta, esDesvio: true };
+    con.desvios = con.desvios || []; con.desvios.push(d);
+    return d;
+  }
+  // Animación del camino nuevo: la estrella del camino normal se apaga un momento, la línea se dibuja de la
+  // estrella actual a la nueva, la nueva nace con un destello y toma el color de la constelación.
+  function animarDesvio(con, d, idxActual, alTerminar) {
+    var desde = con.estrellas[idxActual].mesh.position, hasta = d.mesh.position;
+    var sig = con.estrellas[idxActual + 2]; // +2: el desvío ya quedó insertado en idxActual + 1
+    if (sig) gsap.fromTo(sig.mat, { opacity: 0.12 }, { opacity: 0.3, duration: 1.4, delay: 0.2, ease: "power1.inOut" });
+    var attr = d.linea.geometry.attributes.position;
+    gsap.to(d.dibujo, { t: 1, duration: 0.75, ease: "power2.out", onUpdate: function () {
+      var t = d.dibujo.t;
+      attr.setXYZ(1, desde.x + (hasta.x - desde.x) * t, desde.y + (hasta.y - desde.y) * t, desde.z + (hasta.z - desde.z) * t);
+      attr.needsUpdate = true;
+    } });
+    dispararChispa(con.grupo, desde, hasta, 0xffffff);
+    gsap.to(d.mesh.scale, { x: 1, y: 1, z: 1, duration: 0.6, delay: 0.55, ease: "back.out(2.2)" });
+    gsap.to(d.mat, { opacity: 0.95, duration: 0.35, delay: 0.55 });
+    gsap.fromTo(d.glowMat, { opacity: 0 }, { opacity: 0.8, duration: 0.3, delay: 0.55, onComplete: function () { gsap.to(d.glowMat, { opacity: 0.55, duration: 0.6 }); } });
+    gsap.fromTo(d.glow.scale, { x: 0.4, y: 0.4 }, { x: 1.5, y: 1.5, duration: 0.5, delay: 0.55, ease: "power2.out", onComplete: function () { gsap.to(d.glow.scale, { x: 1.1, y: 1.1, duration: 0.6 }); } });
+    gsap.to(d.lineaMat, { opacity: 0.6, duration: 0.8, delay: 0.9 });
+    setTimeout(function () { d.mat.color.setHex(con.cfg.color); d.lineaMat.color.setHex(con.cfg.color); }, 1100);
+    mostrarAvisoCamino("Se abrió otro camino", "Tu respuesta abrió una pregunta solo para tu caso");
+    setTimeout(alTerminar, 1050);
+  }
+  function mostrarAvisoCamino(titulo, sub) {
+    avisoCamino.querySelector("b").textContent = titulo;
+    avisoCamino.querySelector("span").textContent = sub;
+    gsap.killTweensOf(avisoCamino);
+    gsap.timeline()
+      .fromTo(avisoCamino, { opacity: 0, y: -10, scale: 0.96, xPercent: -50 }, { opacity: 1, y: 0, scale: 1, xPercent: -50, duration: 0.4, ease: "back.out(1.8)" })
+      .to(avisoCamino, { opacity: 0, y: -6, duration: 0.45, delay: 1.5, ease: "power1.in" });
+  }
+  // Revisa si la respuesta a la estrella actual abre un desvío; si sí, lo inserta justo después en el camino.
+  function insertarDesvioSiToca(con, idxActual) {
+    var preg = con.estrellas[idxActual].pregunta, regla = preg && DESVIOS[preg.key], r = preg && respuestas[preg.key];
+    if (!regla || !r || !regla.si(r)) return null;
+    var yaEsta = con.estrellas.some(function (e) { return e.pregunta && e.pregunta.key === regla.abre; });
+    if (yaEsta) return null;
+    var d = crearDesvio(con, idxActual, PREGUNTAS_POOL[regla.abre]);
+    con.estrellas.splice(idxActual + 1, 0, d);
+    // también en TODAS_ESTRELLAS, para que el progreso cuente la pregunta extra
+    var pos = -1; TODAS_ESTRELLAS.forEach(function (it, i) { if (it.est === con.estrellas[idxActual]) pos = i; });
+    TODAS_ESTRELLAS.splice(pos + 1, 0, { con: con, est: d });
+    return d;
   }
 
   var rutaEtapas = []; // constelaciones (lyra/kroma/sol) que SÍ visita la rama elegida, en orden
@@ -1137,9 +1249,24 @@
   // ── respuestas reales (pedido de Sebas: "ya lo pueden montar con las
   // preguntas para responder") — una entrada por key de pregunta:
   // texto → { valor, label }; single → { valor, label, pts }; multi →
-  // { valores:[...], labels:[...] }. Se envían a Formspree en irAFinal().
+  // { valores:[...], labels:[...] }. Se envían a Web3Forms en irAFinal().
   var respuestas = {};
-  var FORMSPREE_ENDPOINT = "https://formspree.io/f/mdeenypj";
+  // Cambio de proveedor (20 dic, pedido de Sebas via Cleo: "Sí, cámbialo"):
+  // Formspree (mdeenypj) se quedó sin cupo del plan gratis (50/mes) y una
+  // respuesta real se perdió en silencio. Se cambia a Web3Forms: plan
+  // gratis 250/mes (5x más), sin tarjeta, sin cuenta/contraseña — solo un
+  // "access key" que llega por correo al email con el que se registra, y
+  // que por diseño de Web3Forms ES PÚBLICO (su propia documentación: "No.
+  // You do not need to hide the access key. Access key is public. No need
+  // to confuse it with secret API key" — no es como una contraseña o un
+  // API secret). Aun así, NO se genera acá: Sebas debe entrar a
+  // https://web3forms.com/ con el correo prospectingpeople777@gmail.com
+  // para que el access key llegue a esa bandeja (de eso depende a qué
+  // correo llegan las respuestas). Mientras tanto queda vacío a propósito
+  // — con la key vacía, Web3Forms responde error y el respaldo en
+  // localStorage de abajo sigue protegiendo el dato igual.
+  var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  var WEB3FORMS_ACCESS_KEY = "485c931d-df9b-45bd-b078-b0def4a0c8fa"; // llave de Web3Forms (pública por diseño); autorizada por Sebas el 24 dic
 
   // Regex simple de email (pedido de Sebas: correo obligatorio como contacto,
   // sin correo válido no se avanza ni se ve el resultado) — [^\s@]+ después
@@ -1282,19 +1409,59 @@
   // Envío best-effort a Formspree (mismo endpoint real de
   // evaluacion_marca.html) — si falla el fetch no bloquea la animación del
   // ADN final, es un guardado "en paralelo", no un paso bloqueante.
+  // Hallazgo real (20 dic, investigado para Sebas/Cleo tras perder una
+  // respuesta real): fetch() NO rechaza la promesa por un status HTTP de
+  // error (ej. 429, que es justo lo que respondía Formspree en forms AJAX
+  // -Accept: application/json- al pasarse del tope mensual del plan
+  // gratis) — solo .catch() por fallos de red reales. Antes este código
+  // nunca miraba response.ok, así que un 429 por tope de cuenta "parecía
+  // éxito" (sin ningún error en consola) mientras el proveedor descartaba
+  // la respuesta del lado del servidor. Confirmado con Nemotron. Fix
+  // mínimo que se mantiene con el cambio de proveedor: revisar
+  // response.ok Y el "success" que trae el JSON de Web3Forms y, si algo
+  // falla, además de loguearlo, guardar el payload en localStorage (clave
+  // por timestamp) como respaldo simple para no perder el dato — sin
+  // reintentos automáticos ni UI nueva.
   function enviarRespuestas() {
     var payload = {
       origen: "prueba_constelacion_preview", version_cuestionario: "v4-arbol-ramas", rama: ramaActual,
-      timestamp: new Date().toISOString(), _subject: "Preview constelación PP — árbol de ramas (" + ramaActual + ")"
+      timestamp: new Date().toISOString(),
+      // Campos propios de Web3Forms (docs.web3forms.com/getting-started/api-reference):
+      // "subject" es el asunto real del correo; "email"/"replyto" fijan la
+      // dirección de respuesta — se usa el correo que la persona dejó en la
+      // encuesta para poder responderle directo desde el correo de PP.
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: "Preview constelación PP — árbol de ramas (" + ramaActual + ")"
     };
     Object.keys(respuestas).forEach(function (k) {
       var r = respuestas[k];
       payload[k] = r.labels ? r.labels.join(", ") : (r.label !== undefined ? r.label : r.valor);
     });
-    fetch(FORMSPREE_ENDPOINT, {
+    if (payload.correo) { payload.replyto = payload.correo; }
+    function guardarRespaldoLocal(motivo) {
+      try {
+        localStorage.setItem("web3forms_fallback_" + Date.now(), JSON.stringify({ motivo: motivo, payload: payload }));
+      } catch (e) { /* localStorage no disponible (modo privado, cupo lleno, etc.) — no hay más respaldo posible */ }
+    }
+    fetch(WEB3FORMS_ENDPOINT, {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(payload)
-    }).catch(function (err) { console.error("Error enviando respuestas a Formspree:", err); /* best-effort; el fallo no bloquea la animación */ });
+    }).then(function (resp) {
+      resp.json().then(function (data) {
+        var ok = resp.ok && data && data.success;
+        if (!ok) {
+          var msg = (data && data.body && data.body.message) || (data && data.message) || (data && data.error) || "(sin detalle)";
+          console.error("Web3Forms respondió " + resp.status + ": " + msg);
+          guardarRespaldoLocal("http_" + resp.status);
+        }
+      }).catch(function () {
+        console.error("Web3Forms respondió " + resp.status + " (no se pudo leer el detalle JSON)");
+        if (!resp.ok) guardarRespaldoLocal("http_" + resp.status);
+      });
+    }).catch(function (err) {
+      console.error("Error enviando respuestas a Web3Forms:", err); /* best-effort; el fallo no bloquea la animación */
+      guardarRespaldoLocal("network_error");
+    });
   }
 
   function mostrarPregunta(con, idx, nombreAgente, tema) {
@@ -1382,6 +1549,8 @@
       activarEstrella(vega, 0, "lista");
       var ramaElegida = (respuestas.ventas_redes && respuestas.ventas_redes.rama) || "base";
       activarRama(ramaElegida);
+      // el primer cruce también se anuncia: según la respuesta, el camino es otro
+      mostrarAvisoCamino({ base: "Tu camino: empezar a vender", constancia: "Tu camino: vender cada mes", crecimiento: "Tu camino: crecer" }[ramaElegida] || "Tu camino", "Las próximas preguntas son para tu momento");
       panelPregunta.classList.remove("show");
       gsap.killTweensOf(panelPregunta);
       gsap.to(panelPregunta, { opacity: 0, duration: MOTION.panelFade.duration, ease: MOTION.panelFade.ease });
@@ -1395,8 +1564,25 @@
     if (etapa < 1 || etapa > rutaEtapas.length) return;
     var con = rutaEtapas[etapa - 1];
     activarEstrella(con, starIdx, "lista");
+    var desvio = insertarDesvioSiToca(con, starIdx);
+    if (desvio) {
+      // camino nuevo: se oculta la tarjeta, se anima la estrella nueva y se va hacia ella
+      panelPregunta.classList.remove("show");
+      gsap.killTweensOf(panelPregunta);
+      gsap.to(panelPregunta, { opacity: 0, duration: MOTION.panelFade.duration, ease: MOTION.panelFade.ease });
+      btnAccion.disabled = true;
+      var desde = starIdx;
+      enfocarEstrella(con, desde + 1);
+      animarDesvio(con, desvio, desde, function () {
+        starIdx = desde + 1;
+        pulsarHub(con);
+        activarEstrella(con, starIdx, "activa");
+        mostrarPregunta(con, starIdx, con.cfg.nombre, con.cfg.tema);
+      });
+      return;
+    }
     if (starIdx < con.estrellas.length - 1) {
-      gsap.to(con.aristas[starIdx], { opacity: 0.85, duration: MOTION.nodeIgnite.duration });
+      if (con.aristas[starIdx] && !con.estrellas[starIdx].esDesvio) gsap.to(con.aristas[starIdx], { opacity: 0.85, duration: MOTION.nodeIgnite.duration });
       dispararChispa(con.grupo, con.estrellas[starIdx].mesh.position, con.estrellas[starIdx + 1].mesh.position, con.cfg.color);
       starIdx++;
       pulsarHub(con);
@@ -1498,6 +1684,7 @@
     });
     CONSTELACIONES.forEach(function (con) {
       gsap.to(con.aristas, { opacity: 0, duration: MOTION.camMove.duration });
+      (con.desvios || []).forEach(function (d) { gsap.to(d.lineaMat, { opacity: 0, duration: MOTION.camMove.duration }); });
       gsap.to(con.pulsoMat, { opacity: 0, duration: MOTION.camMove.duration });
       con.nodos.forEach(function (nodo) {
         if (!nodo.pregunta) gsap.to([nodo.mat, nodo.glowMat], { opacity: 0, duration: MOTION.camMove.duration });
